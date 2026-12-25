@@ -1034,10 +1034,346 @@
   }
 
   // =========================================================
-  // TAB 5: REFERENCE TABLES & PART B SUMMARY
+  // TAB 5: REFERENCE TABLES & INTERACTIVE TCVN LOOKUP
   // =========================================================
-  function renderReferences() {
-    const refContainer = document.getElementById("referenceContainer");
+  const T = window.TCVN_TABLES;
+  let activeRefView = "lookup";
+  let lookupState = { d: 45, hole: "H8", shaft: "e8", zLaplace: 2.5 };
+
+  const refSubPills = document.getElementById("refSubPills");
+  const refContainer = document.getElementById("referenceContainer");
+
+  const REF_TABS = [
+    { id: "lookup", label: "🔍 Tra nhanh lắp ghép" },
+    { id: "it30", label: "📏 Bảng 3.0 (IT1–IT18)" },
+    { id: "shafts", label: "🔩 Trục (Bảng 3.1 & 3.2)" },
+    { id: "holes", label: "⭕ Lỗ (Bảng 3.3 & 3.4)" },
+    { id: "chainGauge", label: "⛓️ Chuỗi & Calíp" },
+    { id: "laplace", label: "📊 Hàm Laplace Φ(z)" },
+    { id: "gdtBearingRa", label: "⚙️ GD&T, Ổ lăn & Dãy Ra" }
+  ];
+
+  function renderRefPills() {
+    refSubPills.innerHTML = REF_TABS.map(
+      (t) => `<button class="chip ${activeRefView === t.id ? "active" : ""}" data-reftab="${t.id}">${t.label}</button>`
+    ).join("");
+    refSubPills.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeRefView = btn.dataset.reftab;
+        renderRefPills();
+        renderReferences();
+      });
+    });
+  }
+
+  function fmtNum(v) {
+    if (v === null || v === undefined) return "—";
+    if (v > 0) return `+${v}`;
+    return String(v);
+  }
+
+  function renderLookupView() {
+    const d = Number(lookupState.d);
+    const holeRes = lookupState.hole.trim() ? T.lookupZone(d, lookupState.hole) : null;
+    const shaftRes = lookupState.shaft.trim() ? T.lookupZone(d, lookupState.shaft) : null;
+
+    let holeCard = "";
+    if (holeRes) {
+      if (holeRes.error) {
+        holeCard = `<div class="lookup-stat" style="border-color:var(--danger)"><h4>Lỗ ${escapeHtml(lookupState.hole)}</h4><p style="color:var(--danger);margin:0">${escapeHtml(holeRes.error)}</p></div>`;
+      } else {
+        const dMax = (d + holeRes.ES / 1000).toFixed(4).replace(/0+$/, "").replace(/\.$/, ".000");
+        const dMin = (d + holeRes.EI / 1000).toFixed(4).replace(/0+$/, "").replace(/\.$/, ".000");
+        holeCard = `<div class="lookup-stat">
+          <h4>Lỗ Ø${d} ${escapeHtml(holeRes.zone)} <span class="muted">(${holeRes.range} mm)</span></h4>
+          <div>ES = <strong>${fmtNum(holeRes.ES)} µm</strong> • EI = <strong>${fmtNum(holeRes.EI)} µm</strong></div>
+          <div>TD = <strong>${holeRes.IT} µm</strong></div>
+          <div class="muted">Dmax = ${dMax} mm • Dmin = ${dMin} mm</div>
+          ${holeRes.note ? `<div style="font-size:0.8rem;color:var(--warning);margin-top:4px">${holeRes.note}</div>` : ""}
+        </div>`;
+      }
+    }
+
+    let shaftCard = "";
+    if (shaftRes) {
+      if (shaftRes.error) {
+        shaftCard = `<div class="lookup-stat" style="border-color:var(--danger)"><h4>Trục ${escapeHtml(lookupState.shaft)}</h4><p style="color:var(--danger);margin:0">${escapeHtml(shaftRes.error)}</p></div>`;
+      } else {
+        const dMax = (d + shaftRes.es / 1000).toFixed(4).replace(/0+$/, "").replace(/\.$/, ".000");
+        const dMin = (d + shaftRes.ei / 1000).toFixed(4).replace(/0+$/, "").replace(/\.$/, ".000");
+        shaftCard = `<div class="lookup-stat">
+          <h4>Trục Ø${d} ${escapeHtml(shaftRes.zone)} <span class="muted">(${shaftRes.range} mm)</span></h4>
+          <div>es = <strong>${fmtNum(shaftRes.es)} µm</strong> • ei = <strong>${fmtNum(shaftRes.ei)} µm</strong></div>
+          <div>Td = <strong>${shaftRes.IT} µm</strong></div>
+          <div class="muted">dmax = ${dMax} mm • dmin = ${dMin} mm</div>
+        </div>`;
+      }
+    }
+
+    let fitCard = "";
+    if (holeRes && shaftRes && !holeRes.error && !shaftRes.error) {
+      const Smax = holeRes.ES - shaftRes.ei;
+      const Smin = holeRes.EI - shaftRes.es;
+      const Nmax = shaftRes.es - holeRes.EI;
+      const Nmin = shaftRes.ei - holeRes.ES;
+      const Tfit = holeRes.IT + shaftRes.IT;
+      let fitType = "";
+      let detail = "";
+      if (Smin >= 0) {
+        fitType = "Lắp lỏng (Clearance fit)";
+        detail = `Smax = <strong>${Smax} µm</strong> • Smin = <strong>${Smin} µm</strong> • Sm = <strong>${(Smax + Smin) / 2} µm</strong>`;
+      } else if (Nmin >= 0) {
+        fitType = "Lắp chặt (Interference fit)";
+        detail = `Nmax = <strong>${Nmax} µm</strong> • Nmin = <strong>${Nmin} µm</strong> • Nm = <strong>${(Nmax + Nmin) / 2} µm</strong>`;
+      } else {
+        fitType = "Lắp trung gian (Transition fit)";
+        const Nm = (Nmax - Smax) / 2;
+        const meanLabel = Nm >= 0 ? `Nm = ${Nm} µm` : `Sm = ${-Nm} µm`;
+        detail = `Smax = <strong>${Smax} µm</strong> • Nmax = <strong>${Nmax} µm</strong> • <strong>${meanLabel}</strong>`;
+      }
+      fitCard = `<div class="lookup-stat" style="border-color:var(--primary);background:var(--primary-soft)">
+        <h4>Kết quả lắp ghép Ø${d} ${escapeHtml(holeRes.zone)}/${escapeHtml(shaftRes.zone)}</h4>
+        <div>Nhóm: <strong>${fitType}</strong></div>
+        <div>${detail}</div>
+        <div>Dung sai lắp ghép: <strong>T = ${Tfit} µm</strong></div>
+      </div>`;
+    }
+
+    return `
+      <div class="card ref-card lookup-box">
+        <h3>Bộ tra nhanh TCVN 2244-99 &amp; Tính lắp ghép trụ trơn (0 &lt; D ≤ 500 mm)</h3>
+        <div class="lookup-form">
+          <div class="lookup-field">
+            <label for="lkDia">Đường kính D (mm)</label>
+            <input id="lkDia" type="number" min="0.5" max="500" step="any" value="${d}" />
+          </div>
+          <div class="lookup-field">
+            <label for="lkHole">Miền lỗ (vd: H7, G7, F8)</label>
+            <input id="lkHole" type="text" value="${escapeHtml(lookupState.hole)}" />
+          </div>
+          <div class="lookup-field">
+            <label for="lkShaft">Miền trục (vd: f6, e8, p7, js6)</label>
+            <input id="lkShaft" type="text" value="${escapeHtml(lookupState.shaft)}" />
+          </div>
+          <button class="btn btn-primary" id="runLookupBtn" type="button">Tra bảng &amp; Tính</button>
+        </div>
+
+        <div class="lookup-presets">
+          <span class="muted" style="font-size:0.84rem">Mẫu trong đề ôn:</span>
+          <button class="chip preset-fit" data-d="45" data-h="H8" data-s="e8" type="button">Ø45 H8/e8 (Bài 1)</button>
+          <button class="chip preset-fit" data-d="60" data-h="H7" data-s="f6" type="button">Ø60 H7/f6 (Bài 2)</button>
+          <button class="chip preset-fit" data-d="50" data-h="H6" data-s="p7" type="button">Ø50 H6/p7 (Q39)</button>
+          <button class="chip preset-fit" data-d="180" data-h="G7" data-s="h7" type="button">Ø180 G7/h7 (Q40)</button>
+          <button class="chip preset-fit" data-d="40" data-h="H7" data-s="js6" type="button">Ø40 H7/js6 (Bài 4)</button>
+          <button class="chip preset-fit" data-d="7" data-h="F8" data-s="js7" type="button">7 F8/js7 (Bài 4)</button>
+        </div>
+
+        <div class="lookup-result-grid">
+          ${holeCard}
+          ${shaftCard}
+          ${fitCard}
+        </div>
+      </div>`;
+  }
+
+  function renderTable30View() {
+    const d = Number(lookupState.d);
+    const headers = T.itGrades.map((g, i) => `<th>${g}<br/><span class="muted" style="font-weight:400">${i < 11 ? "µm" : "mm"}</span></th>`).join("");
+    const rows = T.table30
+      .map((r) => {
+        const hi = d > r.min && d <= r.max ? "row-highlight" : "";
+        return `<tr class="${hi}"><td>${r.label}</td>${r.vals.map((v) => `<td>${v}</td>`).join("")}</tr>`;
+      })
+      .join("");
+    return `
+      <div class="card ref-card">
+        <h3>Bảng 3.0: Trị số dung sai tiêu chuẩn IT1 – IT18 (TCVN 2244-99)</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:0.86rem">Đơn vị: <code>IT1–IT11</code> tính bằng <strong>µm</strong>; <code>IT12–IT18</code> tính bằng <strong>mm</strong>. (Dòng tô sáng ứng với D = ${d} mm ở công cụ tra nhanh).</p>
+        <div class="table-wrap">
+          <table class="table-dense">
+            <thead><tr><th>Khoảng KT (mm)</th>${headers}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function renderShaftTablesView() {
+    const d = Number(lookupState.d);
+    const h31 = T.table31Cols.map((c) => `<th>${c}</th>`).join("");
+    const r31 = T.table31
+      .map((row, idx) => {
+        const [mn, mx, lbl] = T.sizeBands24[idx];
+        const hi = d > mn && d <= mx ? "row-highlight" : "";
+        return `<tr class="${hi}"><td>${lbl}</td>${row.map((v) => `<td>${fmtNum(v)}</td>`).join("")}</tr>`;
+      })
+      .join("");
+
+    const h32 = T.table32Cols.map((c) => `<th>${c}</th>`).join("");
+    const r32 = T.table32
+      .map((row, idx) => {
+        const [mn, mx, lbl] = T.sizeBands24[idx];
+        const hi = d > mn && d <= mx ? "row-highlight" : "";
+        return `<tr class="${hi}"><td>${lbl}</td>${row.map((v) => `<td>${fmtNum(v)}</td>`).join("")}</tr>`;
+      })
+      .join("");
+
+    return `
+      <div class="card ref-card">
+        <h3>Bảng 3.1: Sai lệch cơ bản cho trục từ a đến k (đơn vị µm – TCVN 2244-99)</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:0.85rem">Cột <code>a..h</code> cho sai lệch trên <strong>es</strong>; cột <code>j, k</code> cho sai lệch dưới <strong>ei</strong>; miền <code>js = ±ITn/2</code>.</p>
+        <div class="table-wrap">
+          <table class="table-dense">
+            <thead><tr><th>Khoảng KT (mm)</th>${h31}</tr></thead>
+            <tbody>${r31}</tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card ref-card">
+        <h3>Bảng 3.2: Sai lệch cơ bản dưới ei cho trục từ m đến zc (đơn vị µm)</h3>
+        <div class="table-wrap">
+          <table class="table-dense">
+            <thead><tr><th>Khoảng KT (mm)</th>${h32}</tr></thead>
+            <tbody>${r32}</tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function renderHoleTablesView() {
+    const d = Number(lookupState.d);
+    const h33 = T.table33Cols.map((c) => `<th>${c}</th>`).join("");
+    const r33 = T.table33
+      .map((row, idx) => {
+        const [mn, mx, lbl] = T.sizeBands24[idx];
+        const hi = d > mn && d <= mx ? "row-highlight" : "";
+        return `<tr class="${hi}"><td>${lbl}</td>${row.map((v) => `<td>${fmtNum(v)}</td>`).join("")}</tr>`;
+      })
+      .join("");
+
+    const h34 = T.table34Cols.map((c) => `<th>${c}</th>`).join("");
+    const r34 = T.table34
+      .map((row, idx) => {
+        const [mn, mx, lbl] = T.sizeBands24[idx];
+        const hi = d > mn && d <= mx ? "row-highlight" : "";
+        return `<tr class="${hi}"><td>${lbl}</td>${row.map((v) => `<td>${fmtNum(v)}</td>`).join("")}</tr>`;
+      })
+      .join("");
+
+    return `
+      <div class="card ref-card">
+        <h3>Bảng 3.3: Sai lệch cơ bản cho lỗ từ A đến N (đơn vị µm – TCVN 2244-99)</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:0.85rem">Cột <code>A..H</code> cho <strong>EI</strong>; cột <code>J..N</code> cho <strong>ES</strong>. Với <code>K, M, N (≤ IT8)</code> lấy giá trị bảng <strong>cộng thêm Δ</strong> ở Bảng 3.4 (riêng M6 đoạn 250–315 mm lấy ES = −9 µm).</p>
+        <div class="table-wrap">
+          <table class="table-dense">
+            <thead><tr><th>Khoảng KT (mm)</th>${h33}</tr></thead>
+            <tbody>${r33}</tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card ref-card">
+        <h3>Bảng 3.4: Sai lệch cơ bản ES lỗ P đến ZC (&gt; IT7) và trị số hiệu chỉnh Δ (µm)</h3>
+        <p class="muted" style="margin:0 0 10px;font-size:0.85rem">Với <code>P..ZC (≤ IT7)</code>: <strong>ES = (giá trị bảng) + Δ</strong>. Ví dụ <code>S6</code> đoạn 18–30 mm: <code>ES = −35 + 4 = −31 µm</code>.</p>
+        <div class="table-wrap">
+          <table class="table-dense">
+            <thead><tr><th>Khoảng KT (mm)</th>${h34}</tr></thead>
+            <tbody>${r34}</tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function renderChainGaugeView() {
+    const r51 = T.table51.map((x) => `<td>${x.range}</td>`).join("");
+    const v51 = T.table51.map((x) => `<td><strong>${x.i}</strong></td>`).join("");
+    const r52 = T.table52.map((x) => `<td>Cấp ${x.grade}</td>`).join("");
+    const v52 = T.table52.map((x) => `<td><strong>${x.a}</strong></td>`).join("");
+
+    return `
+      <div class="card ref-card">
+        <h3>Bảng 5.1: Đơn vị dung sai i (µm) – Bài toán nghịch chuỗi kích thước</h3>
+        <div class="table-wrap">
+          <table class="table-dense">
+            <thead><tr><th>Khoảng KT (mm)</th>${r51}</tr></thead>
+            <tbody><tr><td>i (µm)</td>${v51}</tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card ref-card">
+        <h3>Bảng 5.2: Hệ số chính xác a theo cấp chính xác IT5 – IT17</h3>
+        <div class="table-wrap">
+          <table class="table-dense">
+            <thead><tr><th>Cấp chính xác</th>${r52}</tr></thead>
+            <tbody><tr><td>Hệ số a</td>${v52}</tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card ref-card">
+        <h3>Bảng công thức &amp; tra nhanh Calíp trơn (TCVN 4504-88 / GOST 24853-81)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Loại calíp</th><th>Đầu QUA (GO) – Mới</th><th>Giới hạn mòn đầu QUA</th><th>Đầu KHÔNG QUA (NO-GO)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Calíp nút (kiểm lỗ)</strong></td>
+                <td><code>Qmax = Dmin + z + H/2</code><br/><code>Qmin = Dmin + z − H/2</code></td>
+                <td><code>Qmòn = Dmin − y</code></td>
+                <td><code>KQmax = Dmax + H/2</code><br/><code>KQmin = Dmax − H/2</code></td>
+              </tr>
+              <tr>
+                <td><strong>Calíp hàm (kiểm trục)</strong></td>
+                <td><code>Qmax = dmax − z1 + H1/2</code><br/><code>Qmin = dmax − z1 − H1/2</code></td>
+                <td><code>Qmòn = dmax + y1</code></td>
+                <td><code>KQmax = dmin + H1/2</code><br/><code>KQmin = dmin − H1/2</code></td>
+              </tr>
+              <tr>
+                <td><strong>Mốc bài ôn (50–80 mm, IT7)</strong></td>
+                <td colspan="3"><code>H = 5 µm</code> (±H/2 = ±2.5 µm) • <code>z = 4 µm</code> • <code>y = 3 µm</code> (dùng trực tiếp trong Exercise 3: Ø52 H7)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function renderLaplaceView() {
+    const zVal = Number(lookupState.zLaplace);
+    const absZ = Math.min(4.09, Math.max(0, Math.abs(zVal)));
+    const rowIdx = Math.min(40, Math.floor(absZ * 10 + 1e-9));
+    const colIdx = Math.min(9, Math.round((absZ * 10 - rowIdx) * 10));
+    const phiVal = T.laplaceRows[rowIdx].vals[colIdx];
+
+    const cols = ["0.00","0.01","0.02","0.03","0.04","0.05","0.06","0.07","0.08","0.09"];
+    const rows = T.laplaceRows
+      .map((r, rIdx) => {
+        const hi = rIdx === rowIdx ? "row-highlight" : "";
+        return `<tr class="${hi}"><td>${r.z}</td>${r.vals.map((v, cIdx) => `<td style="${rIdx === rowIdx && cIdx === colIdx ? "font-weight:800;color:var(--primary);outline:2px solid var(--primary)" : ""}">${v}</td>`).join("")}</tr>`;
+      })
+      .join("");
+
+    return `
+      <div class="card ref-card lookup-box">
+        <h3>Bảng giá trị hàm Laplace Φ(z) (Chương 2 – Phân bố chuẩn)</h3>
+        <div class="lookup-form">
+          <div class="lookup-field">
+            <label for="lkZ">Tra nhanh z (0.00 – 4.09)</label>
+            <input id="lkZ" type="number" min="0" max="4.09" step="0.01" value="${absZ.toFixed(2)}" />
+          </div>
+          <button class="btn btn-primary" id="runZBtn" type="button">Tra Φ(z)</button>
+          <div class="lookup-stat" style="padding:8px 14px">
+            <strong>Φ(${absZ.toFixed(2)}) = ${phiVal}</strong> &nbsp;•&nbsp; 2·Φ(z) = ${(Number(phiVal) * 200).toFixed(2)}%
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table-dense">
+            <thead><tr><th>z</th>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  function renderGdtBearingRaView() {
     const gdtRows = DATA.references.gdtSymbols
       .map(
         (r) => `<tr>
@@ -1050,26 +1386,19 @@
       )
       .join("");
 
-    const tcvnRows = DATA.references.tcvnSnippets
-      .map(
-        (r) => `<tr>
-          <td><strong>${r.range}</strong></td>
-          <td>${r.it}</td>
-          <td>${r.deviations}</td>
-        </tr>`
-      )
+    const bearingRows = T.bearingDecode
+      .map((b) => `<tr><td><strong>${b.pos}</strong></td><td>${b.rule}</td><td>${b.detail}</td></tr>`)
+      .join("");
+
+    const raRows = T.raSeries
+      .map((r) => `<tr><td><strong>${r.group}</strong></td><td>${r.ra5}</td><td>${r.ra10}</td><td>${r.ra20}</td><td style="font-size:0.8rem">${r.ra40}</td></tr>`)
       .join("");
 
     const partBRows = DATA.references.partBGuides
-      .map(
-        (r) => `<tr>
-          <td style="width:26%"><strong>${r.ex}</strong></td>
-          <td>${r.steps}</td>
-        </tr>`
-      )
+      .map((r) => `<tr><td style="width:26%"><strong>${r.ex}</strong></td><td>${r.steps}</td></tr>`)
       .join("");
 
-    refContainer.innerHTML = `
+    return `
       <div class="card ref-card">
         <h3>1. Bảng 12 ký hiệu dung sai hình học (GD&amp;T)</h3>
         <div class="table-wrap">
@@ -1079,19 +1408,26 @@
           </table>
         </div>
       </div>
-
       <div class="card ref-card">
-        <h3>2. Trích bảng tra TCVN &amp; quy tắc nhớ nhanh</h3>
+        <h3>2. Bảng giải mã ký hiệu Ổ lăn (TCVN 3776-83 – đọc từ phải sang trái)</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Khoảng kích thước / Chủ đề</th><th>Giá trị IT / Quy tắc</th><th>Sai lệch cơ bản &amp; Chi tiết</th></tr></thead>
-            <tbody>${tcvnRows}</tbody>
+            <thead><tr><th>Vị trí chữ số</th><th>Ý nghĩa</th><th>Quy tắc tra</th></tr></thead>
+            <tbody>${bearingRows}</tbody>
           </table>
         </div>
       </div>
-
       <div class="card ref-card">
-        <h3>3. Phương pháp giải nhanh 9 bài tập tự luận (Part B)</h3>
+        <h3>3. Dãy kích thước danh nghĩa tiêu chuẩn Ra5, Ra10, Ra20, Ra40 (Chương 1)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Khoảng</th><th>Ra5</th><th>Ra10</th><th>Ra20</th><th>Ra40</th></tr></thead>
+            <tbody>${raRows}</tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card ref-card">
+        <h3>4. Tóm tắt nhanh phương pháp giải 9 bài tập Part B</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Dạng bài</th><th>Các bước giải chuẩn</th></tr></thead>
@@ -1099,6 +1435,43 @@
           </table>
         </div>
       </div>`;
+  }
+
+  function renderReferences() {
+    renderRefPills();
+    if (activeRefView === "lookup") refContainer.innerHTML = renderLookupView();
+    else if (activeRefView === "it30") refContainer.innerHTML = renderTable30View();
+    else if (activeRefView === "shafts") refContainer.innerHTML = renderShaftTablesView();
+    else if (activeRefView === "holes") refContainer.innerHTML = renderHoleTablesView();
+    else if (activeRefView === "chainGauge") refContainer.innerHTML = renderChainGaugeView();
+    else if (activeRefView === "laplace") refContainer.innerHTML = renderLaplaceView();
+    else refContainer.innerHTML = renderGdtBearingRaView();
+
+    const runBtn = document.getElementById("runLookupBtn");
+    if (runBtn) {
+      runBtn.addEventListener("click", () => {
+        lookupState.d = document.getElementById("lkDia").value;
+        lookupState.hole = document.getElementById("lkHole").value;
+        lookupState.shaft = document.getElementById("lkShaft").value;
+        renderReferences();
+      });
+      refContainer.querySelectorAll(".preset-fit").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lookupState.d = Number(btn.dataset.d);
+          lookupState.hole = btn.dataset.h;
+          lookupState.shaft = btn.dataset.s;
+          renderReferences();
+        });
+      });
+    }
+
+    const zBtn = document.getElementById("runZBtn");
+    if (zBtn) {
+      zBtn.addEventListener("click", () => {
+        lookupState.zLaplace = document.getElementById("lkZ").value;
+        renderReferences();
+      });
+    }
   }
 
   // Initial render
