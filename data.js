@@ -1210,5 +1210,277 @@ window.COURSE_DATA = {
       answerIndex: 3,
       explanation: "Trong đo gián tiếp, đại lượng cần xác định được tính thông qua quan hệ hàm số với các đại lượng đo trực tiếp; quan hệ hàm số càng phức tạp thì sai số tích lũy càng lớn (độ chính xác càng thấp)."
     }
+  ],
+
+  partBSolutions: [
+    {
+      id: 1,
+      chapter: 3,
+      title: "Exercise 1: Mối ghép trụ trơn Ø45 H8/e8",
+      statement: "A plain cylindrical fit is designated as Ø45 H8/e8. Required: a) Look up the limit deviations, and calculate the limits of size and the tolerances of the hole and the shaft. b) Draw the tolerance zone diagram; state the group of fit and the system of fits. c) Calculate the maximum clearance, minimum clearance, mean clearance and the fit tolerance.",
+      diagramType: "fit_ex1",
+      steps: [
+        {
+          heading: "a) Tra bảng sai lệch giới hạn, tính kích thước giới hạn & dung sai",
+          items: [
+            "Kích thước danh nghĩa <code>DN = dN = 45 mm</code> (khoảng <strong>&gt; 30 đến 50 mm</strong>). Tra TCVN 2244-99 (Bảng 3.0): <code>IT8 = 39 µm</code>.",
+            "<strong>Lỗ Ø45 H8 (Bảng 3.3):</strong> <code>EI = 0 µm</code>, <code>ES = +39 µm = +0.039 mm</code> ⇒ <code>Dmax = 45.039 mm</code>, <code>Dmin = 45.000 mm</code>, dung sai <code>TD = ES − EI = 39 µm = 0.039 mm</code>.",
+            "<strong>Trục Ø45 e8 (Bảng 3.1):</strong> <code>es = −50 µm = −0.050 mm</code>, <code>ei = es − IT8 = −50 − 39 = −89 µm = −0.089 mm</code> ⇒ <code>dmax = 44.950 mm</code>, <code>dmin = 44.911 mm</code>, dung sai <code>Td = es − ei = 39 µm = 0.039 mm</code>."
+          ]
+        },
+        {
+          heading: "b) Nhóm lắp ghép, hệ thống lắp ghép & Biểu đồ miền dung sai",
+          items: [
+            "Vì miền dung sai lỗ <code>H8</code> (<code>0..+39 µm</code>) nằm hoàn toàn phía trên miền dung sai trục <code>e8</code> (<code>−89..−50 µm</code>), hay <code>Dmin = 45.000 &gt; dmax = 44.950</code> ⇒ đây là <strong>lắp lỏng (clearance fit)</strong>.",
+            "Lỗ có sai lệch cơ bản là <code>H</code> (<code>EI = 0</code>) ⇒ lắp ghép thuộc <strong>hệ thống lỗ cơ bản (hole-basis system)</strong>."
+          ]
+        },
+        {
+          heading: "c) Độ hở giới hạn, độ hở trung bình và dung sai lắp ghép",
+          items: [
+            "<code>Smax = ES − ei = 39 − (−89) = 128 µm = 0.128 mm</code>",
+            "<code>Smin = EI − es = 0 − (−50) = 50 µm = 0.050 mm</code>",
+            "<code>Sm = (Smax + Smin) / 2 = (128 + 50) / 2 = 89 µm = 0.089 mm</code>",
+            "<code>TS = Smax − Smin = TD + Td = 39 + 39 = 78 µm = 0.078 mm</code>"
+          ]
+        }
+      ],
+      finalAnswer: "Lỗ Ø45^{+0.039}_{0}, Trục Ø45^{-0.050}_{-0.089} • Lắp lỏng hệ lỗ cơ bản • Smax = 128 µm, Smin = 50 µm, Sm = 89 µm, TS = 78 µm."
+    },
+    {
+      id: 2,
+      chapter: 3,
+      title: "Exercise 2: Tìm sai lệch & ký hiệu lắp ghép tiêu chuẩn (DN = 60 mm)",
+      statement: "A hole-basis fit has DN = dN = 60 mm, TD = 30 µm, Td = 19 µm and a maximum clearance Smax = 79 µm. Required: a) Determine the limit deviations and the limits of size of the hole and the shaft. b) Draw the tolerance zone diagram and state the group of fit; calculate Smin and the fit tolerance. c) Using the tables, state the corresponding standard fit designation.",
+      diagramType: "fit_ex2",
+      steps: [
+        {
+          heading: "a) Xác định sai lệch giới hạn và kích thước giới hạn",
+          items: [
+            "Lắp ghép thuộc <strong>hệ thống lỗ cơ bản (H)</strong> ⇒ lỗ có <code>EI = 0 µm</code>, <code>ES = +TD = +30 µm = +0.030 mm</code>.",
+            "Kích thước giới hạn lỗ: <code>Dmax = 60.030 mm</code>, <code>Dmin = 60.000 mm</code>.",
+            "Từ <code>Smax = ES − ei ⇒ ei = ES − Smax = 30 − 79 = −49 µm = −0.049 mm</code>.",
+            "<code>es = ei + Td = −49 + 19 = −30 µm = −0.030 mm</code>.",
+            "Kích thước giới hạn trục: <code>dmax = 60 − 0.030 = 59.970 mm</code>, <code>dmin = 60 − 0.049 = 59.951 mm</code>."
+          ]
+        },
+        {
+          heading: "b) Nhóm lắp ghép, Smin và dung sai lắp ghép",
+          items: [
+            "<code>Smin = EI − es = 0 − (−30) = +30 µm = 0.030 mm &gt; 0</code> ⇒ mối ghép thuộc nhóm <strong>lắp lỏng (clearance fit)</strong>.",
+            "Dung sai lắp ghép: <code>TS = TD + Td = 30 + 19 = 49 µm</code> (kiểm tra: <code>79 − 30 = 49 µm</code>); <code>Sm = (79 + 30)/2 = 54.5 µm</code>."
+          ]
+        },
+        {
+          heading: "c) Tra bảng xác định ký hiệu lắp ghép tiêu chuẩn",
+          items: [
+            "Trong khoảng kích thước <strong>&gt; 50 đến 80 mm</strong> (Bảng 3.0): <code>TD = 30 µm</code> ứng với <code>IT7</code>, <code>Td = 19 µm</code> ứng với <code>IT6</code>.",
+            "Tra Bảng 3.1 (đoạn 50–65 mm): trục có sai lệch trên <code>es = −30 µm</code> là miền <code>f</code>.",
+            "Vậy ký hiệu lắp ghép tiêu chuẩn là: <strong>Ø60 H7/f6</strong>."
+          ]
+        }
+      ],
+      finalAnswer: "ES=+30 µm, EI=0; es=−30 µm, ei=−49 µm • Lắp lỏng (Smin = 30 µm, TS = 49 µm) • Ký hiệu: Ø60 H7/f6."
+    },
+    {
+      id: 3,
+      chapter: 3,
+      title: "Exercise 3: Tính calíp nút làm việc kiểm tra lỗ Ø52 H7/g6",
+      statement: "In large-batch production, the fit Ø52 H7/g6 is used. Required: a) Draw the tolerance zone diagram of the working plug gauge. b) Determine the dimension of the GO end of the working plug gauge.",
+      diagramType: "gauge_ex3",
+      steps: [
+        {
+          heading: "a) Thông số lỗ & Bảng dung sai calíp (Biểu đồ ở dưới)",
+          items: [
+            "Calíp nút làm việc (working plug gauge) dùng để kiểm tra <strong>lỗ Ø52 H7</strong> (khoảng <strong>&gt; 50 đến 80 mm</strong>, <code>IT7 = 30 µm</code>).",
+            "Kích thước giới hạn của lỗ: <code>Dmin = 52.000 mm</code> (<code>EI = 0</code>), <code>Dmax = 52.030 mm</code> (<code>ES = +30 µm</code>).",
+            "Tra bảng dung sai calíp trơn (TCVN 4504-88 / GOST 24853-81) đoạn 50–80 mm, cấp <code>IT7</code>: dung sai chế tạo calíp <code>H = 5 µm</code> (<code>±H/2 = ±2.5 µm</code>), lượng dịch tâm đầu QUA <code>z = 4 µm</code>, giới hạn mòn cho phép <code>y = 3 µm</code>."
+          ]
+        },
+        {
+          heading: "b) Kích thước đầu QUA (GO end) của calíp nút làm việc",
+          items: [
+            "Kích thước danh nghĩa chế tạo đầu QUA: <code>Q_tb = Dmin + z = 52.000 + 0.004 = 52.004 mm</code>.",
+            "Giới hạn lớn nhất đầu QUA mới: <code>Q_max = Dmin + z + H/2 = 52 + 0.004 + 0.0025 = 52.0065 mm</code> (<code>+6.5 µm</code>).",
+            "Giới hạn nhỏ nhất đầu QUA mới: <code>Q_min = Dmin + z − H/2 = 52 + 0.004 − 0.0025 = 52.0015 mm</code> (<code>+1.5 µm</code>).",
+            "Giới hạn mòn đầu QUA: <code>Q_mòn = Dmin − y = 52 − 0.003 = 51.997 mm</code> (<code>−3 µm</code>). Đầu KHÔNG QUA (NO-GO): <code>52.030 ± 0.0025 mm</code>."
+          ]
+        }
+      ],
+      finalAnswer: "Đầu QUA (GO): Ø52^{+0.0065}_{+0.0015} mm (hay 52.004 ± 0.0025 mm); giới hạn mòn: 51.997 mm."
+    },
+    {
+      id: 4,
+      chapter: 3,
+      title: "Exercise 4: Mối ghép then hoa D − 8 × 36 × 40 H7/js6 × 7 F8/js7",
+      statement: "A spline joint is designated as D − 8 × 36 × 40 H7/js6 × 7 F8/js7. Required: a) Explain the meaning of the designation. b) Look up the limit deviations, and calculate the limits of size and the tolerances of the fitting elements. c) Draw the tolerance zone diagram and determine the fit characteristics of each fitting element.",
+      diagramType: "spline_ex4",
+      steps: [
+        {
+          heading: "a) Giải thích ý nghĩa ký hiệu",
+          items: [
+            "<code>D</code>: Phương pháp đồng tâm theo <strong>đường kính ngoài D</strong> (2 yếu tố lắp ghép là <code>D</code> và <code>b</code>).",
+            "<code>8</code>: Số răng then hoa <code>Z = 8</code>; <code>36</code>: Đường kính trong danh nghĩa <code>d = 36 mm</code> (không tham gia lắp ghép đồng tâm).",
+            "<code>40 H7/js6</code>: Đường kính ngoài <code>D = 40 mm</code>, lỗ then hoa miền <code>H7</code> lắp với trục then hoa miền <code>js6</code>.",
+            "<code>7 F8/js7</code>: Chiều rộng răng/rãnh <code>b = 7 mm</code>, lỗ then hoa miền <code>F8</code> lắp với trục then hoa miền <code>js7</code>."
+          ]
+        },
+        {
+          heading: "b) Tra sai lệch, tính kích thước giới hạn & dung sai từng yếu tố",
+          items: [
+            "<strong>1. Yếu tố D = 40 H7/js6</strong> (khoảng &gt; 30–50 mm: <code>IT7 = 25 µm</code>, <code>IT6 = 16 µm</code>):<br>• Lỗ <code>40 H7</code>: <code>ES = +25 µm, EI = 0</code> ⇒ <code>Dmax = 40.025 mm, Dmin = 40.000 mm, TD = 25 µm</code>.<br>• Trục <code>40 js6</code>: <code>es = +8 µm, ei = −8 µm</code> ⇒ <code>dmax = 40.008 mm, dmin = 39.992 mm, Td = 16 µm</code>.",
+            "<strong>2. Yếu tố b = 7 F8/js7</strong> (khoảng &gt; 6–10 mm: <code>IT8 = 22 µm</code>, <code>IT7 = 15 µm</code>):<br>• Lỗ <code>7 F8</code> (Bảng 3.3): <code>EI = +13 µm</code>, <code>ES = 13 + 22 = +35 µm</code> ⇒ <code>Bmax = 7.035 mm, Bmin = 7.013 mm, TB = 22 µm</code>.<br>• Trục <code>7 js7</code>: <code>±7.5 µm</code> (theo chú thích 2 Bảng 3.2 TCVN, có thể làm tròn chẵn xuống <code>±7 µm</code>) ⇒ <code>bmax = 7.0075 mm, bmin = 6.9925 mm, Tb = 15 µm</code> (hoặc <code>7.007 / 6.993 mm, Tb = 14 µm</code>)."
+          ]
+        },
+        {
+          heading: "c) Đặc tính lắp ghép của mỗi yếu tố",
+          items: [
+            "<strong>Theo D = 40 H7/js6:</strong> Miền dung sai giao nhau ⇒ <strong>Lắp trung gian (transition fit)</strong>.<br><code>Smax = 25 − (−8) = 33 µm</code>; <code>Nmax = 8 − 0 = 8 µm</code>; <code>Sm = (33 − 8)/2 = 12.5 µm</code>; <code>TN,S = 25 + 16 = 41 µm</code>.",
+            "<strong>Theo b = 7 F8/js7:</strong> Lỗ <code>F8</code> nằm hoàn toàn trên trục <code>js7</code> ⇒ <strong>Lắp lỏng (clearance fit)</strong>.<br><code>Smax = 35 − (−7.5) = 42.5 µm</code>; <code>Smin = 13 − 7.5 = 5.5 µm</code>; <code>Sm = 24 µm</code>; <code>TS = 37 µm</code> (nếu làm tròn <code>±7 µm</code>: <code>Smax = 42 µm, Smin = 6 µm, TS = 36 µm</code>)."
+          ]
+        }
+      ],
+      finalAnswer: "D = 40 H7/js6: Lắp trung gian (Smax = 33 µm, Nmax = 8 µm) • b = 7 F8/js7: Lắp lỏng (Smax = 42.5 µm, Smin = 5.5 µm)."
+    },
+    {
+      id: 5,
+      chapter: 3,
+      title: "Exercise 5: Kiểm tra đường kính trung bình biểu kiến ren M20×1.5 – 6H/6g",
+      statement: "A metric threaded joint is designated as M20×1.5 – 6H/6g. Inspection of the bolt thread gives: d2th = 18.920 mm; cumulative pitch error ΔPn = 25 µm; half-angle errors Δ(α/2)left = +30′, Δ(α/2)right = −50′. For the M20×1.5 – 6g thread: d2 = 19.026 mm; es = −32 µm; Td2 = 140 µm. Required: a) Determine the virtual pitch diameter d2′ of the bolt thread. b) Check whether the bolt thread is acceptable.",
+      steps: [
+        {
+          heading: "a) Tính đường kính trung bình biểu kiến d2′ của ren bulông",
+          items: [
+            "Lượng bù sai số bước ren (ren hệ mét α = 60°): <code>fp = 1.732 · ΔPn = 1.732 × 25 = 43.3 µm = 0.0433 mm</code>.",
+            "Sai số nửa góc prôfin trung bình: <code>Δ(α/2) = (|+30′| + |−50′|) / 2 = 80′ / 2 = 40′</code>.",
+            "Lượng bù sai số góc prôfin (P = 1.5 mm): <code>fα = 0.36 · P · Δ(α/2) = 0.36 × 1.5 × 40 = 21.6 µm = 0.0216 mm</code>.",
+            "Đường kính trung bình biểu kiến: <code>d2′ = d2th + fp + fα = 18.920 + 0.0433 + 0.0216 = 18.9849 mm</code>."
+          ]
+        },
+        {
+          heading: "b) Kiểm tra điều kiện đạt yêu cầu của ren bulông",
+          items: [
+            "<code>d2max = d2 + es = 19.026 + (−0.032) = 18.994 mm</code>.",
+            "<code>ei = es − Td2 = −32 − 140 = −172 µm = −0.172 mm ⇒ d2min = 19.026 − 0.172 = 18.854 mm</code>.",
+            "Kiểm tra điều kiện <code>d2min ≤ d2′ ≤ d2max</code>: ta có <code>18.854 ≤ 18.9849 ≤ 18.994 mm</code> ⇒ Thỏa mãn!"
+          ]
+        }
+      ],
+      finalAnswer: "d2′ = 18.9849 mm ∈ [18.854, 18.994] mm ⇒ Ren bulông ĐẠT yêu cầu."
+    },
+    {
+      id: 6,
+      chapter: 2,
+      title: "Exercise 6: Tính tỷ lệ phế phẩm theo phân bố chuẩn (2000 chốt)",
+      statement: "A batch of 2000 pins of size Ø20^{0}_{−0.030} mm is machined. The sizes follow a normal distribution with standard deviation σ = 6 µm; the centre of distribution coincides with the centre of the tolerance zone. Given Φ(2.5) = 0.4938. Required: a) Compare the dispersion range with the tolerance and comment on the possibility of defective parts. b) Calculate the defect rate and the number of defective pins; state how many defects are repairable and how many are not.",
+      steps: [
+        {
+          heading: "a) So sánh khoảng phân tán W với dung sai Td",
+          items: [
+            "Dung sai kích thước chốt: <code>Td = es − ei = 0 − (−0.030) = 0.030 mm = 30 µm</code>.",
+            "Khoảng phân tán loạt gia công: <code>W = 6σ = 6 × 6 = 36 µm</code>.",
+            "Vì <code>W = 36 µm &gt; Td = 30 µm</code> (<code>6σ &gt; IT</code>) ⇒ <strong>Chắc chắn có phế phẩm xuất hiện</strong>."
+          ]
+        },
+        {
+          heading: "b) Tính tỷ lệ phế phẩm và phân loại sửa được / hỏng hẳn",
+          items: [
+            "Do tâm phân bố trùng tâm miền dung sai (<code>dm = 19.985 mm</code>), khoảng lệch nửa dung sai so với tâm là <code>x = ±Td/2 = ±15 µm</code>.",
+            "Biến chuẩn hóa Laplace: <code>z = x / σ = 15 / 6 = 2.5</code>.",
+            "Tỷ lệ sản phẩm đạt: <code>P_đạt = Φ(2.5) − Φ(−2.5) = 2 · Φ(2.5) = 2 × 0.4938 = 0.9876 = 98.76%</code>.",
+            "Tỷ lệ phế phẩm: <code>P_hỏng = 1 − 0.9876 = 0.0124 = 1.24%</code> ⇒ Tổng số chốt phế phẩm: <code>2000 × 1.24% = 24.8 ≈ 25 chốt</code>.",
+            "Vì chốt là bề mặt trục đối xứng hai phía:<br>• Phế phẩm vượt <code>dmax = 20.000 mm</code> (trục to hơn quy định): chiếm <code>0.62%</code> ⇒ <code>12.4 ≈ 12–13 chốt</code> <strong>sửa được</strong> (tiện/mài bớt).<br>• Phế phẩm nhỏ hơn <code>dmin = 19.970 mm</code> (trục quá nhỏ): chiếm <code>0.62%</code> ⇒ <code>12.4 ≈ 12–13 chốt</code> <strong>hỏng không sửa được</strong>."
+          ]
+        }
+      ],
+      finalAnswer: "6σ = 36 µm > Td = 30 µm (có phế phẩm) • Tỷ lệ hỏng: 1.24% (~25 chốt: ~12–13 sửa được, ~12–13 hỏng hẳn)."
+    },
+    {
+      id: 7,
+      chapter: 2,
+      title: "Exercise 7: Tính phần trăm lỗ tạo lắp chặt với mọi trục",
+      statement: "A batch of holes of size D = Ø40^{+0.027}_{0} mm is fitted with a batch of shafts of size d = Ø40^{+0.035}_{+0.018} mm. The hole sizes follow a normal distribution, the dispersion range equals the tolerance (6σ = TD) and the centre of distribution coincides with the centre of the tolerance zone. Given Φ(1) = 0.3413; Φ(3) = 0.4986. Determine the percentage of holes that give an interference fit when assembled with any shaft of the batch.",
+      steps: [
+        {
+          heading: "1. Điều kiện để lỗ lắp chặt với MỌI trục trong loạt",
+          items: [
+            "Trục có kích thước từ <code>dmin = 40.018 mm</code> đến <code>dmax = 40.035 mm</code>.",
+            "Để một lỗ <code>D</code> bất kỳ luôn tạo độ dôi (<code>d &gt; D</code>) khi lắp với <strong>mọi trục</strong> trong loạt, kích thước lỗ phải nhỏ hơn kích thước nhỏ nhất của trục: <code>D ≤ dmin = 40.018 mm</code>."
+          ]
+        },
+        {
+          heading: "2. Chuẩn hóa Laplace và tính xác suất",
+          items: [
+            "Lỗ có <code>TD = 27 µm</code>, mà <code>6σ = TD = 27 µm ⇒ σ = 27 / 6 = 4.5 µm = 0.0045 mm</code>.",
+            "Tâm phân bố kích thước lỗ: <code>Dm = 40 + (0.027 + 0)/2 = 40.0135 mm</code> (biên phân bố từ <code>−3σ</code> đến <code>+3σ</code>, tức <code>40.000..40.027 mm</code>).",
+            "Độ lệch từ tâm tới ngưỡng <code>dmin = 40.018 mm</code>: <code>x2 = 40.018 − 40.0135 = +0.0045 mm = +4.5 µm ⇒ z2 = 4.5 / 4.5 = +1</code>.",
+            "Với cận trái tại biên phân bố <code>z1 = −3</code> (theo dữ kiện đề cho <code>Φ(3) = 0.4986</code>):<br><code>P(−3 ≤ z ≤ +1) = Φ(1) − Φ(−3) = Φ(1) + Φ(3) = 0.3413 + 0.4986 = 0.8399 = 83.99%</code>.",
+            "<em>(Ghi chú: Nếu lấy cận trái về −∞ của phân bố chuẩn lý thuyết thì P = 0.5 + Φ(1) = 84.13%.)</em>"
+          ]
+        }
+      ],
+      finalAnswer: "83.99% số lỗ lắp chặt với mọi trục (theo [−3σ, +1σ] với Φ(1)+Φ(3); hoặc 84.13% nếu tính đuôi −∞)."
+    },
+    {
+      id: 8,
+      chapter: 5,
+      title: "Exercise 8: Giải bài toán thuận chuỗi kích thước",
+      statement: "Given the dimensional chain shown in the figure, where A1 = 120^{+0.20}_{0} mm; A2 = 40^{0}_{−0.10} mm; A3 = 50^{+0.05}_{−0.15} mm. The machining sequence of the links is A1; A2; A3. Determine the nominal size, limit deviations and tolerance of link AΣ.",
+      image: "assets/ex8.png",
+      steps: [
+        {
+          heading: "1. Xác định khâu khép kín, khâu tăng, khâu giảm",
+          items: [
+            "Trình tự gia công là <code>A1; A2; A3</code> ⇒ khâu hình thành sau cùng <code>AΣ</code> là <strong>khâu khép kín</strong>.",
+            "Từ hình vẽ chuỗi kích thước: <code>A1 = A2 + A3 + AΣ ⇒ AΣ = A1 − (A2 + A3)</code>.",
+            "Do đó: <strong>khâu tăng</strong> là <code>A1</code>; các <strong>khâu giảm</strong> là <code>A2, A3</code>."
+          ]
+        },
+        {
+          heading: "2. Tính kích thước danh nghĩa, sai lệch giới hạn và dung sai AΣ",
+          items: [
+            "Kích thước danh nghĩa: <code>AΣ = A1 − (A2 + A3) = 120 − (40 + 50) = 30 mm</code>.",
+            "Sai lệch giới hạn trên: <code>ESΣ = ES1 − (EI2 + EI3) = 0.20 − (−0.10 + (−0.15)) = 0.20 − (−0.25) = +0.45 mm</code>.",
+            "Sai lệch giới hạn dưới: <code>EIΣ = EI1 − (ES2 + ES3) = 0 − (0 + 0.05) = −0.05 mm</code>.",
+            "Dung sai khâu khép kín: <code>TΣ = ESΣ − EIΣ = 0.45 − (−0.05) = 0.50 mm</code> (kiểm tra: <code>T1 + T2 + T3 = 0.20 + 0.10 + 0.20 = 0.50 mm</code>)."
+          ]
+        }
+      ],
+      finalAnswer: "AΣ = 30^{+0.45}_{−0.05} mm; TΣ = 0.50 mm."
+    },
+    {
+      id: 9,
+      chapter: 5,
+      title: "Exercise 9: Giải bài toán nghịch chuỗi kích thước (cùng cấp chính xác)",
+      statement: "Given the dimensional chain shown in the figure, where A1 = 85 mm; A2 = 20 mm; A3 = 30 mm; A4 = 28 mm; AΣ = 7^{+0.30}_{−0.10} mm. The machining sequence of the links is A1; A2; A3; A4. Solve the dimensional chain (link A4 is the link left to be calculated) to determine the limit deviations and tolerances of the component links.",
+      image: "assets/ex9.png",
+      steps: [
+        {
+          heading: "1. Phân loại các khâu trong chuỗi",
+          items: [
+            "Từ hình vẽ: <code>A1 = A2 + A3 + AΣ + A4 ⇒ AΣ = A1 − (A2 + A3 + A4)</code> (kiểm tra: <code>85 − 20 − 30 − 28 = 7 mm</code>).",
+            "Khâu khép kín: <code>AΣ = 7^{+0.30}_{−0.10} mm ⇒ TΣ = 0.30 − (−0.10) = 0.40 mm = 400 µm</code>.",
+            "<strong>Khâu tăng:</strong> <code>A1 = 85 mm</code>. <strong>Khâu giảm:</strong> <code>A2 = 20 mm, A3 = 30 mm, A4 = 28 mm</code> (trong đó <code>A4</code> là khâu để lại tính sau cùng)."
+          ]
+        },
+        {
+          heading: "2. Chọn cấp chính xác chung (Bảng 5.1 & Bảng 5.2)",
+          items: [
+            "Tra Bảng 5.1 giá trị đơn vị dung sai <code>i</code>:<br>• <code>A1 = 85 mm</code> (&gt; 80–120): <code>i1 = 2.17 µm</code><br>• <code>A2 = 20 mm</code> (&gt; 18–30): <code>i2 = 1.31 µm</code><br>• <code>A3 = 30 mm</code> (&gt; 18–30): <code>i3 = 1.31 µm</code><br>• <code>A4 = 28 mm</code> (&gt; 18–30): <code>i4 = 1.31 µm</code><br>⇒ <code>Σi = 2.17 + 3 × 1.31 = 6.10 µm</code>.",
+            "Hệ số chính xác trung bình: <code>am = TΣ / Σi = 400 / 6.10 ≈ 65.57</code>.",
+            "Tra Bảng 5.2: giá trị gần nhất với 65.57 là <code>a = 64</code> ⇒ chọn cấp chính xác chung là <strong>cấp 10 (IT10)</strong>."
+          ]
+        },
+        {
+          heading: "3. Gán dung sai tiêu chuẩn cho A1, A2, A3 & tính ngược khâu bù A4",
+          items: [
+            "Quy ước: khâu tăng tra theo <code>H</code>, khâu giảm tra theo <code>h</code> (Bảng 3.0 cho IT10):<br>• <code>A1 = 85 H10</code> (&gt; 80–120, IT10 = 140 µm) ⇒ <code>A1 = 85^{+0.14}_{0} mm</code>, <code>T1 = 0.140 mm</code>.<br>• <code>A2 = 20 h10</code> (&gt; 18–30, IT10 = 84 µm) ⇒ <code>A2 = 20^{0}_{−0.084} mm</code>, <code>T2 = 0.084 mm</code>.<br>• <code>A3 = 30 h10</code> (&gt; 18–30, IT10 = 84 µm) ⇒ <code>A3 = 30^{0}_{−0.084} mm</code>, <code>T3 = 0.084 mm</code>.",
+            "Tính khâu bù <code>A4</code> (là <strong>khâu giảm</strong>):<br>• <code>es4 = EI1 − (ES2 + ES3) − EIΣ = 0 − (0 + 0) − (−0.10) = +0.100 mm</code>.<br>• <code>ei4 = ES1 − (EI2 + EI3) − ESΣ = 0.14 − (−0.084 − 0.084) − 0.30 = 0.14 + 0.168 − 0.30 = +0.008 mm</code>.<br>• <code>T4 = es4 − ei4 = 0.100 − 0.008 = 0.092 mm</code>.",
+            "Kiểm tra lại: <code>T1 + T2 + T3 + T4 = 0.140 + 0.084 + 0.084 + 0.092 = 0.400 mm = TΣ</code> (chính xác tuyệt đối)."
+          ]
+        }
+      ],
+      finalAnswer: "A1 = 85^{+0.14}_{0} (T1=0.14); A2 = 20^{0}_{−0.084} (T2=0.084); A3 = 30^{0}_{−0.084} (T3=0.084); A4 = 28^{+0.100}_{+0.008} mm (T4=0.092 mm)."
+    }
   ]
 };

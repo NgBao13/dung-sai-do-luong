@@ -38,8 +38,11 @@
       <button class="nav-tab" data-tab="exam" role="tab" aria-selected="false">
         ⏱️ Thi thử
       </button>
+      <button class="nav-tab" data-tab="written" role="tab" aria-selected="false">
+        📝 Tự luận (9 bài)
+      </button>
       <button class="nav-tab" data-tab="reference" role="tab" aria-selected="false">
-        📐 Bảng tra &amp; Bài tập
+        📐 Bảng tra nhanh
       </button>
     </nav>
   </header>
@@ -162,12 +165,24 @@
       <div id="examResultView" class="hidden"></div>
     </section>
 
-    <!-- TAB 4: BẢNG TRA & BÀI TẬP PART B -->
+    <!-- TAB 4: GIẢI TỰ LUẬN PART B -->
+    <section id="tab-written" class="tab-panel" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>Lời giải chi tiết 9 bài tập Tự luận (Part B – Review Guide)</h2>
+          <p class="muted">Giải đầy đủ từng bước theo bảng TCVN 2244/2245, calíp TCVN 4504, ren, phân bố chuẩn và chuỗi kích thước kèm biểu đồ miền dung sai.</p>
+        </div>
+      </div>
+      <div class="chapter-pills" id="writtenPills"></div>
+      <div id="writtenContainer" class="written-stack"></div>
+    </section>
+
+    <!-- TAB 5: BẢNG TRA NHANH -->
     <section id="tab-reference" class="tab-panel" role="tabpanel">
       <div class="panel-header">
         <div>
-          <h2>Bảng tra nhanh, Ký hiệu GD&amp;T &amp; Hướng dẫn Part B</h2>
-          <p class="muted">Tra cứu ký hiệu dung sai hình học, trích bảng TCVN 2244/2245/3776/1067 và phương pháp giải 9 bài tự luận.</p>
+          <h2>Bảng tra nhanh &amp; Ký hiệu GD&amp;T</h2>
+          <p class="muted">Tra cứu ký hiệu dung sai hình học, trích bảng TCVN 2244/2245/3776/1067 và tóm tắt dạng bài Part B.</p>
         </div>
       </div>
       <div id="referenceContainer" class="ref-stack"></div>

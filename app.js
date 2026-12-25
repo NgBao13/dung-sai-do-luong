@@ -525,13 +525,22 @@
       })
       .join("");
     examHistoryBox.innerHTML = `
-      <h3 style="margin:0 0 8px">Lịch sử thi thử gần đây</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px">
+        <h3 style="margin:0">Lịch sử thi thử gần đây</h3>
+        <button class="btn btn-outline btn-sm" id="clearExamHistoryBtn" type="button">Xóa lịch sử</button>
+      </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Thời gian</th><th>Đề thi</th><th>Điểm</th><th>Thời lượng</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>`;
+    document.getElementById("clearExamHistoryBtn").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ lịch sử thi thử?")) return;
+      state.examHistory = [];
+      saveState();
+      renderExamHistory();
+    });
   }
 
   function startExam(preset) {
@@ -819,7 +828,213 @@
   document.getElementById("submitExamBtn").addEventListener("click", () => finishExam(false));
 
   // =========================================================
-  // TAB 4: REFERENCE TABLES & PART B
+  // TAB 4: WRITTEN EXERCISES (PART B)
+  // =========================================================
+  let selectedWrittenFilter = "all";
+  const writtenPills = document.getElementById("writtenPills");
+  const writtenContainer = document.getElementById("writtenContainer");
+
+  function formatRichMath(htmlStr) {
+    return String(htmlStr).replace(
+      /(\d+)\^\{([^}]+)\}_\{([^}]+)\}/g,
+      '<span class="tol"><span class="tol-base">$1</span><span class="tol-lims"><span>$2</span><span>$3</span></span></span>'
+    );
+  }
+
+  function renderToleranceSvg(type) {
+    if (type === "fit_ex1") {
+      return `
+      <div class="written-svg-wrap">
+        <svg viewBox="0 0 460 195" width="460" height="195" aria-label="Biểu đồ miền dung sai Ø45 H8/e8">
+          <line x1="55" y1="82" x2="430" y2="82" stroke="#0f172a" stroke-width="1.6"/>
+          <line x1="65" y1="15" x2="65" y2="178" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="30" y="86" font-size="12" fill="#0f172a" font-weight="700">0</text>
+          <text x="15" y="24" font-size="11" fill="#475569">µm</text>
+          <!-- H8: 0 to +39 -->
+          <rect x="115" y="38" width="66" height="44" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+          <text x="148" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">H8</text>
+          <text x="187" y="42" font-size="11" fill="#1d4ed8">+39</text>
+          <text x="187" y="79" font-size="11" fill="#1d4ed8">0</text>
+          <!-- e8: -50 to -89 -->
+          <rect x="240" y="122" width="66" height="44" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+          <text x="273" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">e8</text>
+          <text x="312" y="127" font-size="11" fill="#b91c1c">−50</text>
+          <text x="312" y="165" font-size="11" fill="#b91c1c">−89</text>
+          <!-- Smin & Smax indicators -->
+          <line x1="181" y1="82" x2="236" y2="82" stroke="#64748b" stroke-dasharray="3,3"/>
+          <line x1="181" y1="122" x2="240" y2="122" stroke="#64748b" stroke-dasharray="3,3"/>
+          <text x="360" y="106" font-size="11" font-weight="700" fill="#15803d">Smin = 50 µm</text>
+          <text x="360" y="148" font-size="11" font-weight="700" fill="#15803d">Smax = 128 µm</text>
+          <text x="245" y="188" text-anchor="middle" font-size="11" fill="#475569">Đường kính danh nghĩa DN = Ø45 mm (Lắp lỏng)</text>
+        </svg>
+      </div>`;
+    }
+    if (type === "fit_ex2") {
+      return `
+      <div class="written-svg-wrap">
+        <svg viewBox="0 0 460 190" width="460" height="190" aria-label="Biểu đồ miền dung sai Ø60 H7/f6">
+          <line x1="55" y1="86" x2="430" y2="86" stroke="#0f172a" stroke-width="1.6"/>
+          <line x1="65" y1="15" x2="65" y2="170" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="30" y="90" font-size="12" fill="#0f172a" font-weight="700">0</text>
+          <text x="15" y="24" font-size="11" fill="#475569">µm</text>
+          <!-- H7: 0 to +30 -->
+          <rect x="115" y="46" width="66" height="40" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+          <text x="148" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">H7</text>
+          <text x="187" y="50" font-size="11" fill="#1d4ed8">+30</text>
+          <text x="187" y="83" font-size="11" fill="#1d4ed8">0</text>
+          <!-- f6: -30 to -49 -->
+          <rect x="240" y="116" width="66" height="32" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+          <text x="273" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">f6</text>
+          <text x="312" y="121" font-size="11" fill="#b91c1c">−30</text>
+          <text x="312" y="148" font-size="11" fill="#b91c1c">−49</text>
+          <text x="360" y="106" font-size="11" font-weight="700" fill="#15803d">Smin = 30 µm</text>
+          <text x="360" y="138" font-size="11" font-weight="700" fill="#15803d">Smax = 79 µm</text>
+          <text x="245" y="180" text-anchor="middle" font-size="11" fill="#475569">DN = Ø60 mm • Tiêu chuẩn: Ø60 H7/f6 (Lắp lỏng)</text>
+        </svg>
+      </div>`;
+    }
+    if (type === "gauge_ex3") {
+      return `
+      <div class="written-svg-wrap">
+        <svg viewBox="0 0 500 205" width="500" height="205" aria-label="Biểu đồ miền dung sai calíp nút Ø52 H7">
+          <line x1="55" y1="145" x2="475" y2="145" stroke="#0f172a" stroke-width="1.6"/>
+          <line x1="65" y1="15" x2="65" y2="190" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="28" y="149" font-size="11" font-weight="700" fill="#0f172a">0 (Dmin)</text>
+          <!-- Hole H7: 0 to +30 -->
+          <rect x="95" y="45" width="60" height="100" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+          <text x="125" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">H7</text>
+          <text x="160" y="49" font-size="11" fill="#1d4ed8">+30 (Dmax)</text>
+          <!-- GO gauge: +1.5 to +6.5, centered at z=+4 -->
+          <rect x="245" y="122" width="64" height="18" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+          <text x="277" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">QUA (GO)</text>
+          <line x1="230" y1="131" x2="320" y2="131" stroke="#15803d" stroke-dasharray="3,2"/>
+          <text x="315" y="123" font-size="10.5" fill="#15803d">+6.5 µm</text>
+          <text x="315" y="141" font-size="10.5" fill="#15803d">+1.5 µm (tâm z=+4)</text>
+          <!-- Wear limit -3 -->
+          <line x1="235" y1="160" x2="325" y2="160" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <text x="330" y="164" font-size="10.5" fill="#b91c1c">Giới hạn mòn: −3 µm (y=3)</text>
+          <!-- NO-GO gauge: +27.5 to +32.5 -->
+          <line x1="155" y1="45" x2="455" y2="45" stroke="#64748b" stroke-dasharray="3,3"/>
+          <rect x="365" y="36" width="76" height="18" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+          <text x="403" y="49" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">KHÔNG QUA</text>
+          <text x="403" y="30" text-anchor="middle" font-size="10.5" fill="#b45309">+30 ± 2.5 µm (H=5)</text>
+          <text x="260" y="195" text-anchor="middle" font-size="11" fill="#475569">Biểu đồ phân bố miền dung sai calíp nút làm việc kiểm lỗ Ø52 H7</text>
+        </svg>
+      </div>`;
+    }
+    if (type === "spline_ex4") {
+      return `
+      <div class="written-svg-wrap">
+        <svg viewBox="0 0 520 190" width="520" height="190" aria-label="Biểu đồ miền dung sai then hoa D40 H7/js6 và b7 F8/js7">
+          <!-- Left: D = 40 H7/js6 -->
+          <line x1="30" y1="100" x2="245" y2="100" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="16" y="104" font-size="11" font-weight="700">0</text>
+          <rect x="60" y="50" width="50" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+          <text x="85" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">H7</text>
+          <text x="114" y="54" font-size="10" fill="#1d4ed8">+25</text>
+          <rect x="145" y="84" width="50" height="32" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+          <text x="170" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">js6</text>
+          <text x="199" y="87" font-size="10" fill="#b91c1c">+8</text>
+          <text x="199" y="118" font-size="10" fill="#b91c1c">−8</text>
+          <text x="135" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">D = 40 H7/js6 (Trung gian)</text>
+
+          <!-- Divider -->
+          <line x1="260" y1="15" x2="260" y2="175" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+
+          <!-- Right: b = 7 F8/js7 -->
+          <line x1="285" y1="120" x2="500" y2="120" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="271" y="124" font-size="11" font-weight="700">0</text>
+          <rect x="315" y="42" width="50" height="44" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+          <text x="340" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">F8</text>
+          <text x="369" y="46" font-size="10" fill="#1d4ed8">+35</text>
+          <text x="369" y="87" font-size="10" fill="#1d4ed8">+13</text>
+          <rect x="400" y="105" width="50" height="30" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+          <text x="425" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">js7</text>
+          <text x="454" y="109" font-size="10" fill="#b91c1c">+7.5</text>
+          <text x="454" y="137" font-size="10" fill="#b91c1c">−7.5</text>
+          <text x="392" y="168" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">b = 7 F8/js7 (Lắp lỏng)</text>
+        </svg>
+      </div>`;
+    }
+    return "";
+  }
+
+  function renderWrittenPills() {
+    const items = [{ id: "all", label: `Tất cả (${DATA.partBSolutions.length} bài)` }].concat(
+      DATA.partBSolutions.map((b) => ({ id: String(b.id), label: `Bài ${b.id}` }))
+    );
+    writtenPills.innerHTML = items
+      .map(
+        (it) =>
+          `<button class="chip ${selectedWrittenFilter === it.id ? "active" : ""}" data-wid="${it.id}">${it.label}</button>`
+      )
+      .join("");
+    writtenPills.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedWrittenFilter = btn.dataset.wid;
+        renderWrittenPills();
+        renderWrittenExercises();
+      });
+    });
+  }
+
+  function renderWrittenExercises() {
+    const list = DATA.partBSolutions.filter(
+      (b) => selectedWrittenFilter === "all" || String(b.id) === selectedWrittenFilter
+    );
+
+    writtenContainer.innerHTML = list
+      .map(
+        (ex) => `
+      <article class="card written-card">
+        <div class="written-head">
+          <div>
+            <span class="chapter-badge">Part B • Chapter ${ex.chapter}</span>
+            <h3>${formatRichMath(ex.title)}</h3>
+          </div>
+        </div>
+
+        <p class="written-statement"><strong>Đề bài:</strong> ${formatMathText(ex.statement)}</p>
+
+        ${
+          ex.image
+            ? `<div class="q-figure-wrap">
+                <img src="${ex.image}" alt="Figure for Exercise ${ex.id}" class="written-fig-img" data-src="${ex.image}" data-cap="Hình minh họa Exercise ${ex.id}" />
+                <p class="q-figure-hint">Nhấp vào hình để phóng to</p>
+              </div>`
+            : ""
+        }
+
+        <div class="written-steps">
+          ${ex.steps
+            .map(
+              (st) => `
+            <div class="w-step">
+              <h4>${st.heading}</h4>
+              <ul>
+                ${st.items.map((item) => `<li>${formatRichMath(item)}</li>`).join("")}
+              </ul>
+            </div>`
+            )
+            .join("")}
+        </div>
+
+        ${ex.diagramType ? renderToleranceSvg(ex.diagramType) : ""}
+
+        <div class="final-answer-box">
+          ✅ Kết luận: ${formatRichMath(ex.finalAnswer)}
+        </div>
+      </article>`
+      )
+      .join("");
+
+    writtenContainer.querySelectorAll(".written-fig-img").forEach((img) => {
+      img.addEventListener("click", () => openImageModal(img.dataset.src, img.dataset.cap));
+    });
+  }
+
+  // =========================================================
+  // TAB 5: REFERENCE TABLES & PART B SUMMARY
   // =========================================================
   function renderReferences() {
     const refContainer = document.getElementById("referenceContainer");
@@ -891,6 +1106,8 @@
   renderKnowledge();
   rebuildPracticeList();
   renderExamHistory();
+  renderWrittenPills();
+  renderWrittenExercises();
   renderReferences();
   updateGlobalProgress();
 })();

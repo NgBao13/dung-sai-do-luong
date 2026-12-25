@@ -913,6 +913,96 @@ th {
   color: #475569;
 }
 
+/* Written Exercises (Part B) */
+.written-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.written-card {
+  padding: 20px;
+}
+
+.written-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.written-head h3 {
+  margin: 4px 0 0;
+  font-size: 1.12rem;
+}
+
+.written-statement {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.written-steps {
+  display: grid;
+  gap: 12px;
+}
+
+.w-step {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.w-step h4 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--primary);
+}
+
+.w-step ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.w-step li {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.written-svg-wrap {
+  margin-top: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+
+.written-svg-wrap svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.final-answer-box {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  border-left: 4px solid var(--success);
+  background: var(--success-bg);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
 @media (max-width: 860px) {
   .practice-layout {
     grid-template-columns: 1fr;

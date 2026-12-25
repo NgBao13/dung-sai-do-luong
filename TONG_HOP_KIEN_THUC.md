@@ -225,13 +225,72 @@ Mục tiêu: Từ yêu cầu kỹ thuật ($A_\Sigma, T_\Sigma$) xác định du
 
 ---
 
-## Phụ Lục: Phương Pháp Giải Nhanh 9 Dạng Bài Tập Tự Luận (Part B)
+## Phụ Lục: Lời Giải Chi Tiết 9 Bài Tập Tự Luận (Part B)
 
-1. **Bài 1 (`Ø45 H8/e8`):** Tra Bảng TCVN 2245 cho khoảng $30\div 50\text{ mm}$ $\Rightarrow ES, EI, es, ei \Rightarrow$ tính $D_{\max}, D_{\min}, d_{\max}, d_{\min}, T_D, T_d, S_{\max}, S_{\min}, S_m, T_S$ và vẽ biểu đồ miền dung sai.
-2. **Bài 2 (Cho $D_N=60, T_D=30\ \mu\text{m}, T_d=19\ \mu\text{m}, S_{\max}=79\ \mu\text{m}$, hệ lỗ):** Lỗ cơ bản $\Rightarrow EI=0, ES=+30\ \mu\text{m}$; từ $S_{\max}=ES-ei \Rightarrow ei = 30-79 = -49\ \mu\text{m} \Rightarrow es = ei+T_d = -30\ \mu\text{m}$. Tra bảng: `Ø60 H7/f6`.
-3. **Bài 3 (Calíp nút cho `Ø52 H7/g6`):** Đầu QUA (GO) kiểm tra $D_{\min}$ (giới hạn nhỏ nhất của lỗ), có miền dung sai có độ mòn cho phép và cách $D_{\min}$ một lượng $z_1$ về phía dương.
-4. **Bài 4 (Then hoa `D - 8 × 36 × 40 H7/js6 × 7 F8/js7`):** Đồng tâm theo đường kính ngoài $D$, $Z=8$ răng, $d=36\text{ mm}$, $D=40\text{ mm}$ (`H7/js6`), $b=7\text{ mm}$ (`F8/js7`).
-5. **Bài 5 (Kiểm tra ren `M20×1.5 – 6H/6g`):** Tính $f_p = 1.732 \times 25 = 43.3\ \mu\text{m}$; $\Delta(\alpha/2)=(30+50)/2=40' \Rightarrow f_\alpha = 0.36 \times 1.5 \times 40 = 21.6\ \mu\text{m}$. Suy ra $d_2' = 18.920 + 0.0433 + 0.0216 = 18.9849\text{ mm}$. So sánh với $[d_{2\min}, d_{2\max}] = [18.854, 18.994]\text{ mm} \Rightarrow$ Đạt!
-6. **Bài 6 (Phân bố chuẩn 2000 chốt `Ø20^0_-0.030`, $\sigma=6\ \mu\text{m}$):** $IT=30\ \mu\text{m} < 6\sigma=36\ \mu\text{m}$ $\Rightarrow$ có phế phẩm. $z = (15)/6 = 2.5 \Rightarrow$ tỷ lệ phế phẩm $= 1 - 2\Phi(2.5) = 1 - 2(0.4938) = 1.24\% \approx 25$ chi tiết (một nửa $0.62\% \approx 12\div 13$ sửa được, nửa còn lại hỏng).
-7. **Bài 7 (Xác suất lắp chặt):** Lỗ `Ø40^+0.027_0` ($6\sigma=27\Rightarrow \sigma=4.5\ \mu\text{m}$, tâm $d_m=40.0135$), trục `Ø40^+0.035_+0.018`. Lắp chặt với *mọi trục* khi $D < d_{\min} = 40.018\text{ mm}$. Tính $z = (40.018 - 40.0135)/0.0045 = +1 \Rightarrow P(D < 40.018) = 0.5 + \Phi(1) = 84.13\%$.
-8. **Bài 8 & Bài 9 (Chuỗi kích thước):** Xác định khâu khép kín (gia công sau cùng hoặc khâu đề bài cho trước), phân biệt khâu tăng/giảm, áp dụng công thức Bài toán thuận (Bài 8) và Bài toán nghịch cùng cấp chính xác (Bài 9).
+### Bài 1 (`Ø45 H8/e8`)
+- Tra Bảng TCVN 2244-99 / 2245 đoạn $> 30 \div 50\text{ mm}$ ($IT8 = 39\ \mu\text{m}$):
+  - **Lỗ `Ø45 H8`:** $EI = 0\ \mu\text{m}$, $ES = +39\ \mu\text{m} = +0.039\text{ mm}$ $\Rightarrow D_{\max} = 45.039\text{ mm}$, $D_{\min} = 45.000\text{ mm}$, $T_D = 39\ \mu\text{m}$.
+  - **Trục `Ø45 e8`:** $es = -50\ \mu\text{m} = -0.050\text{ mm}$, $ei = -50 - 39 = -89\ \mu\text{m} = -0.089\text{ mm}$ $\Rightarrow d_{\max} = 44.950\text{ mm}$, $d_{\min} = 44.911\text{ mm}$, $T_d = 39\ \mu\text{m}$.
+- **Nhóm & hệ thống lắp ghép:** Lắp lỏng (**clearance fit**) trong **hệ thống lỗ cơ bản** (vì $D_{\min} > d_{\max}$).
+- **Thông số lắp ghép:**
+  - $S_{\max} = ES - ei = 39 - (-89) = 128\ \mu\text{m}$
+  - $S_{\min} = EI - es = 0 - (-50) = 50\ \mu\text{m}$
+  - $S_m = \dfrac{128 + 50}{2} = 89\ \mu\text{m}$
+  - $T_S = T_D + T_d = 39 + 39 = 78\ \mu\text{m}$
+
+### Bài 2 (Cho $D_N = d_N = 60\text{ mm}, T_D = 30\ \mu\text{m}, T_d = 19\ \mu\text{m}, S_{\max} = 79\ \mu\text{m}$, hệ lỗ cơ bản)
+- **Lỗ cơ bản:** $EI = 0$, $ES = +T_D = +30\ \mu\text{m} \Rightarrow D_{\max} = 60.030\text{ mm}, D_{\min} = 60.000\text{ mm}$.
+- **Trục:** $S_{\max} = ES - ei \Rightarrow ei = 30 - 79 = -49\ \mu\text{m}$; $es = ei + T_d = -49 + 19 = -30\ \mu\text{m} \Rightarrow d_{\max} = 59.970\text{ mm}, d_{\min} = 59.951\text{ mm}$.
+- **Nhóm lắp & thông số:** $S_{\min} = EI - es = 0 - (-30) = +30\ \mu\text{m} > 0 \Rightarrow$ **lắp lỏng**; $T_S = 30 + 19 = 49\ \mu\text{m}$; $S_m = 54.5\ \mu\text{m}$.
+- **Ký hiệu tiêu chuẩn:** Tra đoạn $50 \div 80\text{ mm}$: $IT7 = 30\ \mu\text{m}$, $IT6 = 19\ \mu\text{m}$, $es = -30\ \mu\text{m}$ ứng với `f` $\Rightarrow$ **`Ø60 H7/f6`**.
+
+### Bài 3 (Calíp nút làm việc cho `Ø52 H7/g6`)
+- Calíp nút làm việc kiểm tra lỗ **`Ø52 H7`** ($D_{\min} = 52.000\text{ mm}, D_{\max} = 52.030\text{ mm}$, $IT7 = 30\ \mu\text{m}$).
+- Tra bảng dung sai calíp trơn (TCVN 4504-88 / GOST 24853-81) đoạn $> 50 \div 80\text{ mm}$, cấp $IT7$: $H = 5\ \mu\text{m}$, $z = 4\ \mu\text{m}$, $y = 3\ \mu\text{m}$.
+- **Kích thước đầu QUA (GO) của calíp nút:**
+  - $Q_{\max} = D_{\min} + z + \dfrac{H}{2} = 52 + 0.004 + 0.0025 = 52.0065\text{ mm}$
+  - $Q_{\min} = D_{\min} + z - \dfrac{H}{2} = 52 + 0.004 - 0.0025 = 52.0015\text{ mm}$
+  - Hay viết gọn: $\varnothing 52^{+0.0065}_{+0.0015}\text{ mm}$ (hoặc $\varnothing 52.004 \pm 0.0025\text{ mm}$); giới hạn mòn $Q_{\text{mòn}} = D_{\min} - y = 51.997\text{ mm}$.
+
+### Bài 4 (Mối ghép then hoa `D − 8 × 36 × 40 H7/js6 × 7 F8/js7`)
+- **Ý nghĩa:** Đồng tâm theo đường kính ngoài **$D$**; số răng $Z = 8$; đường kính trong $d = 36\text{ mm}$; đường kính ngoài $D = 40\text{ mm}$ lắp `H7/js6` (yếu tố đồng tâm); chiều rộng răng/rãnh $b = 7\text{ mm}$ lắp `F8/js7` (yếu tố truyền mômen).
+- **Yếu tố $D = 40\text{ H7/js6}$** (đoạn $30\div 50\text{ mm}$: $IT7 = 25\ \mu\text{m}, IT6 = 16\ \mu\text{m}$):
+  - Lỗ `H7`: $ES = +25\ \mu\text{m}, EI = 0$ ($40.025 / 40.000\text{ mm}$, $T_D = 25\ \mu\text{m}$).
+  - Trục `js6`: $es = +8\ \mu\text{m}, ei = -8\ \mu\text{m}$ ($40.008 / 39.992\text{ mm}$, $T_d = 16\ \mu\text{m}$).
+  - Đặc tính: **Lắp trung gian** với $S_{\max} = 33\ \mu\text{m}, N_{\max} = 8\ \mu\text{m}, S_m = 12.5\ \mu\text{m}, T_{N,S} = 41\ \mu\text{m}$.
+- **Yếu tố $b = 7\text{ F8/js7}$** (đoạn $6\div 10\text{ mm}$: $IT8 = 22\ \mu\text{m}, IT7 = 15\ \mu\text{m}$):
+  - Lỗ `F8`: $EI = +13\ \mu\text{m}, ES = +35\ \mu\text{m}$ ($7.035 / 7.013\text{ mm}$, $T_B = 22\ \mu\text{m}$).
+  - Trục `js7`: $\pm 7.5\ \mu\text{m}$ (theo chú thích TCVN 2244-99 cho phép làm tròn chẵn thành $\pm 7\ \mu\text{m}$: $7.007 / 6.993\text{ mm}$).
+  - Đặc tính: **Lắp lỏng** với $S_{\max} = 42.5\ \mu\text{m}, S_{\min} = 5.5\ \mu\text{m}$ (hoặc $42$ và $6\ \mu\text{m}$ nếu lấy $\pm 7\ \mu\text{m}$).
+
+### Bài 5 (Kiểm tra ren `M20×1.5 – 6H/6g`)
+- $f_p = 1.732 \times 25 = 43.3\ \mu\text{m} = 0.0433\text{ mm}$.
+- $\Delta(\alpha/2) = \dfrac{|+30'| + |-50'|}{2} = 40' \Rightarrow f_\alpha = 0.36 \times 1.5 \times 40 = 21.6\ \mu\text{m} = 0.0216\text{ mm}$.
+- Đường kính trung bình biểu kiến: $d_2' = 18.920 + 0.0433 + 0.0216 = \mathbf{18.9849\text{ mm}}$.
+- Miền giới hạn cho phép: $d_{2\max} = 19.026 - 0.032 = 18.994\text{ mm}$; $d_{2\min} = 19.026 - 0.032 - 0.140 = 18.854\text{ mm}$.
+- Vì $18.854 \le 18.9849 \le 18.994\text{ mm}$ $\Rightarrow$ **Ren bulông ĐẠT yêu cầu**.
+
+### Bài 6 (2000 chốt `Ø20^0_{-0.030}`, $\sigma = 6\ \mu\text{m}$, $\Phi(2.5) = 0.4938$)
+- **a)** $T_d = 30\ \mu\text{m} < W = 6\sigma = 36\ \mu\text{m} \Rightarrow$ **Có phế phẩm**.
+- **b)** $z = \dfrac{T_d/2}{\sigma} = \dfrac{15}{6} = 2.5 \Rightarrow P_{\text{đạt}} = 2\Phi(2.5) = 98.76\% \Rightarrow$ tỷ lệ phế phẩm $= 1.24\%$ ($\approx 25$ chi tiết). Do đối xứng: $0.62\%$ ($\approx 12\text{–}13$ chốt $> 20.000\text{ mm}$) **sửa được**; $0.62\%$ ($\approx 12\text{–}13$ chốt $< 19.970\text{ mm}$) **hỏng không sửa được**.
+
+### Bài 7 (Xác suất lắp chặt $D = \varnothing 40^{+0.027}_{0}$ và $d = \varnothing 40^{+0.035}_{+0.018}$)
+- Lắp chặt với *mọi trục* khi $D \le d_{\min} = 40.018\text{ mm}$.
+- Với lỗ: $6\sigma = 27\ \mu\text{m} \Rightarrow \sigma = 4.5\ \mu\text{m}$, tâm $D_m = 40.0135\text{ mm} \Rightarrow z_2 = \dfrac{40.018 - 40.0135}{0.0045} = +1$.
+- Trong phạm vi phân tán $[-3\sigma, +1\sigma]$: $P = \Phi(1) + \Phi(3) = 0.3413 + 0.4986 = \mathbf{83.99\%}$ *(nếu lấy $(-\infty, +1\sigma]$ là $0.5 + 0.3413 = 84.13\%$)*.
+
+### Bài 8 (Bài toán thuận chuỗi kích thước)
+- Trình tự gia công $A_1; A_2; A_3 \Rightarrow A_\Sigma$ là khâu khép kín ($A_\Sigma = A_1 - A_2 - A_3$): khâu tăng $A_1$, khâu giảm $A_2, A_3$.
+- $A_\Sigma = 120 - 40 - 50 = \mathbf{30\text{ mm}}$.
+- $ES_\Sigma = 0.20 - (-0.10 - 0.15) = \mathbf{+0.45\text{ mm}}$; $EI_\Sigma = 0 - (0 + 0.05) = \mathbf{-0.05\text{ mm}}$.
+- $T_\Sigma = 0.45 - (-0.05) = \mathbf{0.50\text{ mm}}$ $\Rightarrow A_\Sigma = 30^{+0.45}_{-0.05}\text{ mm}$.
+
+### Bài 9 (Bài toán nghịch chuỗi kích thước)
+- Từ hình vẽ: $A_\Sigma = A_1 - (A_2 + A_3 + A_4) = 7^{+0.30}_{-0.10}\text{ mm}$ ($T_\Sigma = 400\ \mu\text{m}$); khâu tăng $A_1 = 85$, khâu giảm $A_2 = 20, A_3 = 30, A_4 = 28$.
+- Tra Bảng 5.1: $i_1 = 2.17\ \mu\text{m}$; $i_2 = i_3 = i_4 = 1.31\ \mu\text{m} \Rightarrow \sum i = 6.10\ \mu\text{m}$.
+- $a_m = 400 / 6.10 \approx 65.57 \Rightarrow$ Bảng 5.2 chọn **IT10** ($a = 64$).
+- Gán theo quy ước (`H` cho tăng, `h` cho giảm): $A_1 = 85^{+0.14}_{0}\text{ mm}$; $A_2 = 20^{0}_{-0.084}\text{ mm}$; $A_3 = 30^{0}_{-0.084}\text{ mm}$.
+- Tính khâu bù $A_4$ (khâu giảm):
+  - $es_4 = EI_1 - (ES_2 + ES_3) - EI_\Sigma = 0 - 0 - (-0.10) = \mathbf{+0.10\text{ mm}}$
+  - $ei_4 = ES_1 - (EI_2 + EI_3) - ES_\Sigma = 0.14 - (-0.084 - 0.084) - 0.30 = \mathbf{+0.008\text{ mm}}$
+  - $T_4 = 0.10 - 0.008 = \mathbf{0.092\text{ mm}} \Rightarrow A_4 = 28^{+0.10}_{+0.008}\text{ mm}$.
