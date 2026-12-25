@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SM6059 – Tổng Hợp Kiến Thức &amp; Trắc Nghiệm Dung Sai Đo Lường</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">SM6059</div>
+        <div>
+          <h1>Dung Sai &amp; Đo Lường Kỹ Thuật</h1>
+          <p class="brand-sub">Tolerances and Engineering Measurement • HaUI Review (65 câu &amp; 6 chương)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" id="globalProgressPill" title="Tiến độ luyện tập 65 câu">
+          <span class="dot"></span>
+          <span id="globalProgressText">0 / 65 đúng</span>
+        </div>
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng/tối">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs container" role="tablist" aria-label="Chức năng chính">
+      <button class="nav-tab active" data-tab="knowledge" role="tab" aria-selected="true">
+        📘 Tổng hợp kiến thức
+      </button>
+      <button class="nav-tab" data-tab="practice" role="tab" aria-selected="false">
+        ✏️ Luyện tập (65 câu)
+      </button>
+      <button class="nav-tab" data-tab="exam" role="tab" aria-selected="false">
+        ⏱️ Thi thử
+      </button>
+      <button class="nav-tab" data-tab="reference" role="tab" aria-selected="false">
+        📐 Bảng tra &amp; Bài tập
+      </button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: TỔNG HỢP KIẾN THỨC -->
+    <section id="tab-knowledge" class="tab-panel active" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>Tổng hợp lý thuyết trọng tâm (Chương 1 – Chương 6)</h2>
+          <p class="muted">Cô đọng toàn bộ công thức, định nghĩa TCVN/ISO, ký hiệu GD&amp;T và mẹo nhớ nhanh cho 65 câu trắc nghiệm.</p>
+        </div>
+        <div class="search-box">
+          <input type="search" id="knowledgeSearchInput" placeholder="Tìm khái niệm, công thức (vd: Laplace, H7/k6, ổ lăn, Abbe)..." />
+        </div>
+      </div>
+
+      <div class="chapter-pills" id="knowledgeChapterPills"></div>
+      <div id="knowledgeContainer" class="knowledge-grid"></div>
+    </section>
+
+    <!-- TAB 2: LUYỆN TẬP 65 CÂU -->
+    <section id="tab-practice" class="tab-panel" role="tabpanel">
+      <div class="practice-toolbar card">
+        <div class="toolbar-row">
+          <div class="filter-group" id="practiceChapterFilters"></div>
+          <div class="filter-group" id="practiceStatusFilters">
+            <button class="chip active" data-status="all">Tất cả</button>
+            <button class="chip" data-status="unanswered">Chưa làm</button>
+            <button class="chip" data-status="wrong">Làm sai</button>
+            <button class="chip" data-status="flagged">Đã đánh dấu ⭐</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-meta">
+          <div class="stats-inline" id="practiceStatsInline"></div>
+          <div class="toolbar-buttons">
+            <label class="toggle-inline">
+              <input type="checkbox" id="shufflePracticeChk" />
+              <span>Trộn thứ tự câu</span>
+            </label>
+            <label class="toggle-inline">
+              <input type="checkbox" id="autoShowExpChk" checked />
+              <span>Hiện giải thích ngay</span>
+            </label>
+            <button class="btn btn-outline btn-sm" id="resetPracticeBtn" type="button">Làm lại từ đầu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-layout">
+        <aside class="question-palette card" aria-label="Danh sách câu hỏi">
+          <div class="palette-head">
+            <strong>Bản đồ câu hỏi</strong>
+            <span class="muted" id="paletteCountLabel">65 câu</span>
+          </div>
+          <div class="palette-grid" id="practicePaletteGrid"></div>
+          <div class="palette-legend">
+            <span><i class="lg lg-ok"></i> Đúng</span>
+            <span><i class="lg lg-err"></i> Sai</span>
+            <span><i class="lg lg-cur"></i> Đang xem</span>
+            <span><i class="lg lg-flag"></i> Đánh dấu</span>
+          </div>
+        </aside>
+
+        <div class="practice-stage" id="practiceStage"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: THI THỬ -->
+    <section id="tab-exam" class="tab-panel" role="tabpanel">
+      <div id="examSetupView" class="card exam-setup">
+        <h2>Chế độ Thi thử (Exam Mode)</h2>
+        <p class="muted">Làm bài không xem trước đáp án, có đồng hồ đếm ngược và phân tích kết quả chi tiết theo từng chương sau khi nộp bài.</p>
+
+        <div class="exam-presets">
+          <div class="preset-card">
+            <h3>Đề chuẩn Full 65 câu</h3>
+            <p>Toàn bộ 65 câu hỏi phần A trong Review Guide • Thời gian: 60 phút.</p>
+            <button class="btn btn-primary" data-exam-preset="full">Bắt đầu 65 câu (60 phút)</button>
+          </div>
+          <div class="preset-card">
+            <h3>Đề kiểm tra nhanh 30 câu</h3>
+            <p>Chọn ngẫu nhiên 30 câu phân bổ đều các chương • Thời gian: 25 phút.</p>
+            <button class="btn btn-secondary" data-exam-preset="quick30">Bắt đầu 30 câu (25 phút)</button>
+          </div>
+          <div class="preset-card">
+            <h3>Ôn nhanh câu có hình &amp; tính toán</h3>
+            <p>Tập trung vào các câu bản vẽ GD&amp;T, tra bảng dung sai, ổ lăn và chuỗi kích thước.</p>
+            <button class="btn btn-outline" data-exam-preset="visualCalc">Bắt đầu đề chọn lọc</button>
+          </div>
+        </div>
+
+        <div class="exam-history" id="examHistoryBox"></div>
+      </div>
+
+      <div id="examActiveView" class="hidden">
+        <div class="exam-topbar card">
+          <div class="exam-info">
+            <strong id="examTitleLabel">Đề thi thử</strong>
+            <span class="muted" id="examProgressLabel">Đã chọn: 0 / 65</span>
+          </div>
+          <div class="exam-timer-box">
+            <span class="timer-badge" id="examTimerBadge">60:00</span>
+            <button class="btn btn-primary" id="submitExamBtn" type="button">Nộp bài</button>
+          </div>
+        </div>
+
+        <div class="practice-layout">
+          <aside class="question-palette card">
+            <div class="palette-head">
+              <strong>Phiếu trả lời</strong>
+              <span class="muted" id="examPaletteSub">Nhấp để nhảy câu</span>
+            </div>
+            <div class="palette-grid" id="examPaletteGrid"></div>
+          </aside>
+          <div class="practice-stage" id="examQuestionStage"></div>
+        </div>
+      </div>
+
+      <div id="examResultView" class="hidden"></div>
+    </section>
+
+    <!-- TAB 4: BẢNG TRA & BÀI TẬP PART B -->
+    <section id="tab-reference" class="tab-panel" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <h2>Bảng tra nhanh, Ký hiệu GD&amp;T &amp; Hướng dẫn Part B</h2>
+          <p class="muted">Tra cứu ký hiệu dung sai hình học, trích bảng TCVN 2244/2245/3776/1067 và phương pháp giải 9 bài tự luận.</p>
+        </div>
+      </div>
+      <div id="referenceContainer" class="ref-stack"></div>
+    </section>
+  </main>
+
+  <!-- Image Lightbox -->
+  <div id="imageModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Phóng to hình minh họa">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Đóng">✕</button>
+      <img id="modalImage" src="" alt="Hình minh họa phóng to" />
+      <p id="modalCaption" class="modal-caption"></p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
