@@ -1280,7 +1280,34 @@ window.COURSE_DATA = {
           ]
         }
       ],
-      finalAnswer: "Lỗ Ø45^{+0.039}_{0}, Trục Ø45^{-0.050}_{-0.089} • Lắp lỏng hệ lỗ cơ bản • Smax = 128 µm, Smin = 50 µm, Sm = 89 µm, TS = 78 µm."
+      finalAnswer: "Lỗ Ø45^{+0.039}_{0}, Trục Ø45^{-0.050}_{-0.089} • Lắp lỏng hệ lỗ cơ bản • Smax = 128 µm, Smin = 50 µm, Sm = 89 µm, TS = 78 µm.",
+      stepsEn: [
+        {
+          heading: "a) Limit deviations, limits of size and tolerances",
+          items: [
+            "Nominal diameter: <code>DN = dN = 45 mm</code> (size range <strong>&gt; 30 to 50 mm</strong>). From TCVN 2244-99 (Table 3.0): <code>IT8 = 39 µm</code>.",
+            "<strong>Hole Ø45 H8 (Table 3.3):</strong> <code>EI = 0 µm</code>, <code>ES = +39 µm = +0.039 mm</code> ⇒ <code>Dmax = 45 + 0.039 = 45.039 mm</code>, <code>Dmin = 45.000 mm</code>, tolerance <code>TD = ES − EI = 39 µm = 0.039 mm</code>.",
+            "<strong>Shaft Ø45 e8 (Table 3.1):</strong> <code>es = −50 µm = −0.050 mm</code>, <code>ei = es − IT8 = −50 − 39 = −89 µm = −0.089 mm</code> ⇒ <code>dmax = 45 − 0.050 = 44.950 mm</code>, <code>dmin = 45 − 0.089 = 44.911 mm</code>, tolerance <code>Td = es − ei = 39 µm = 0.039 mm</code>."
+          ]
+        },
+        {
+          heading: "b) Tolerance zone diagram, group of fit and system of fits",
+          items: [
+            "Since the hole tolerance zone <code>H8</code> (<code>0 to +39 µm</code>) lies completely above the shaft tolerance zone <code>e8</code> (<code>−89 to −50 µm</code>), i.e., <code>Dmin = 45.000 mm &gt; dmax = 44.950 mm</code> ⇒ this is a <strong>clearance fit</strong>.",
+            "The hole has fundamental deviation <code>H</code> (<code>EI = 0</code>) ⇒ the fit belongs to the <strong>hole-basis system</strong>."
+          ]
+        },
+        {
+          heading: "c) Limit clearances, mean clearance and fit tolerance",
+          items: [
+            "Maximum clearance: <code>Smax = ES − ei = 39 − (−89) = 128 µm = 0.128 mm</code>.",
+            "Minimum clearance: <code>Smin = EI − es = 0 − (−50) = 50 µm = 0.050 mm</code>.",
+            "Mean clearance: <code>Sm = (Smax + Smin) / 2 = (128 + 50) / 2 = 89 µm = 0.089 mm</code>.",
+            "Fit tolerance: <code>TS = Smax − Smin = TD + Td = 39 + 39 = 78 µm = 0.078 mm</code>."
+          ]
+        }
+      ],
+      finalAnswerEn: "Hole Ø45^{+0.039}_{0} mm, Shaft Ø45^{-0.050}_{-0.089} mm • Clearance fit in hole-basis system • Smax = 128 µm, Smin = 50 µm, Sm = 89 µm, TS = 78 µm."
     },
     {
       id: 2,
@@ -1320,7 +1347,35 @@ window.COURSE_DATA = {
           ]
         }
       ],
-      finalAnswer: "ES=+30 µm, EI=0; es=−30 µm, ei=−49 µm • Lắp lỏng (Smin = 30 µm, TS = 49 µm) • Ký hiệu: Ø60 H7/f6."
+      finalAnswer: "ES=+30 µm, EI=0; es=−30 µm, ei=−49 µm • Lắp lỏng (Smin = 30 µm, TS = 49 µm) • Ký hiệu: Ø60 H7/f6.",
+      stepsEn: [
+        {
+          heading: "a) Limit deviations and limits of size",
+          items: [
+            "The fit is in the <strong>hole-basis system (H)</strong> ⇒ <code>EI = 0 µm</code>, <code>ES = +TD = +30 µm = +0.030 mm</code>.",
+            "Limits of size of the hole: <code>Dmax = 60 + 0.030 = 60.030 mm</code>, <code>Dmin = 60.000 mm</code>.",
+            "From <code>Smax = ES − ei ⇒ ei = ES − Smax = 30 − 79 = −49 µm = −0.049 mm</code>.",
+            "Upper deviation of the shaft: <code>es = ei + Td = −49 + 19 = −30 µm = −0.030 mm</code>.",
+            "Limits of size of the shaft: <code>dmax = 60 − 0.030 = 59.970 mm</code>, <code>dmin = 60 − 0.049 = 59.951 mm</code>."
+          ]
+        },
+        {
+          heading: "b) Group of fit, minimum clearance and fit tolerance",
+          items: [
+            "Minimum clearance: <code>Smin = EI − es = 0 − (−30) = +30 µm = 0.030 mm &gt; 0</code> ⇒ the fit belongs to the <strong>clearance fit</strong> group.",
+            "Fit tolerance: <code>TS = TD + Td = 30 + 19 = 49 µm = 0.049 mm</code> (check: <code>Smax − Smin = 79 − 30 = 49 µm</code>); mean clearance: <code>Sm = (79 + 30) / 2 = 54.5 µm</code>."
+          ]
+        },
+        {
+          heading: "c) Standard fit designation from tables",
+          items: [
+            "For nominal size range <strong>&gt; 50 to 80 mm</strong> (Table 3.0): <code>TD = 30 µm</code> corresponds to <code>IT7</code>, and <code>Td = 19 µm</code> corresponds to <code>IT6</code>.",
+            "From Table 3.1 (range 50–65 mm): the shaft with upper deviation <code>es = −30 µm</code> has fundamental deviation <code>f</code>.",
+            "Therefore, the corresponding standard fit designation is: <strong>Ø60 H7/f6</strong>."
+          ]
+        }
+      ],
+      finalAnswerEn: "ES = +30 µm, EI = 0; es = −30 µm, ei = −49 µm • Clearance fit (Smin = 30 µm, TS = 49 µm) • Standard designation: Ø60 H7/f6."
     },
     {
       id: 3,
@@ -1352,7 +1407,27 @@ window.COURSE_DATA = {
           ]
         }
       ],
-      finalAnswer: "Đầu QUA (GO): Ø52^{+0.0065}_{+0.0015} mm (hay 52.004 ± 0.0025 mm); giới hạn mòn: 51.997 mm."
+      finalAnswer: "Đầu QUA (GO): Ø52^{+0.0065}_{+0.0015} mm (hay 52.004 ± 0.0025 mm); giới hạn mòn: 51.997 mm.",
+      stepsEn: [
+        {
+          heading: "a) Hole parameters and plug gauge tolerances (diagram below)",
+          items: [
+            "A working plug gauge is used to inspect the hole <strong>Ø52 H7</strong> (nominal size range <strong>&gt; 50 to 80 mm</strong>, <code>IT7 = 30 µm</code>).",
+            "Limits of size of the hole: <code>Dmin = 52.000 mm</code> (<code>EI = 0</code>), <code>Dmax = 52.030 mm</code> (<code>ES = +30 µm</code>).",
+            "From the plain gauge tolerance table (TCVN 4504-88 / GOST 24853-81, range 50–80 mm, <code>IT7</code>): gauge manufacturing tolerance <code>H = 5 µm</code> (<code>±H/2 = ±2.5 µm</code>), GO-end centre offset <code>z = 4 µm</code>, wear allowance <code>y = 3 µm</code>."
+          ]
+        },
+        {
+          heading: "b) Dimension of the GO end of the working plug gauge",
+          items: [
+            "Mean manufacturing size of the GO end: <code>GO_mean = Dmin + z = 52.000 + 0.004 = 52.004 mm</code>.",
+            "Maximum limit of new GO end: <code>GO_max = Dmin + z + H/2 = 52 + 0.004 + 0.0025 = 52.0065 mm</code> (<code>+6.5 µm</code>).",
+            "Minimum limit of new GO end: <code>GO_min = Dmin + z − H/2 = 52 + 0.004 − 0.0025 = 52.0015 mm</code> (<code>+1.5 µm</code>).",
+            "Wear limit of GO end: <code>GO_wear = Dmin − y = 52 − 0.003 = 51.997 mm</code> (<code>−3 µm</code>). (For reference, NO-GO end: <code>52.030 ± 0.0025 mm</code>.)"
+          ]
+        }
+      ],
+      finalAnswerEn: "GO end dimension: Ø52^{+0.0065}_{+0.0015} mm (or 52.004 ± 0.0025 mm); wear limit: 51.997 mm."
     },
     {
       id: 4,
@@ -1390,7 +1465,33 @@ window.COURSE_DATA = {
           ]
         }
       ],
-      finalAnswer: "D = 40 H7/js6: Lắp trung gian (Smax = 33 µm, Nmax = 8 µm) • b = 7 F8/js7: Lắp lỏng (Smax = 42.5 µm, Smin = 5.5 µm)."
+      finalAnswer: "D = 40 H7/js6: Lắp trung gian (Smax = 33 µm, Nmax = 8 µm) • b = 7 F8/js7: Lắp lỏng (Smax = 42.5 µm, Smin = 5.5 µm).",
+      stepsEn: [
+        {
+          heading: "a) Meaning of the spline designation",
+          items: [
+            "<code>D</code>: Centring method by the <strong>major diameter D</strong> (the two fitting elements are <code>D</code> and <code>b</code>).",
+            "<code>8</code>: Number of splines <code>Z = 8</code>; <code>36</code>: Nominal minor diameter <code>d = 36 mm</code> (non-centring).",
+            "<code>40 H7/js6</code>: Major diameter <code>D = 40 mm</code>, hub (hole) tolerance zone <code>H7</code> fitted with shaft tolerance zone <code>js6</code>.",
+            "<code>7 F8/js7</code>: Spline width <code>b = 7 mm</code>, hub slot tolerance zone <code>F8</code> fitted with shaft spline tolerance zone <code>js7</code>."
+          ]
+        },
+        {
+          heading: "b) Limit deviations, limits of size and tolerances of fitting elements",
+          items: [
+            "<strong>1. Major diameter D = 40 H7/js6</strong> (range &gt; 30 to 50 mm: <code>IT7 = 25 µm</code>, <code>IT6 = 16 µm</code>):<br>• Hub <code>40 H7</code>: <code>ES = +25 µm, EI = 0</code> ⇒ <code>Dmax = 40.025 mm, Dmin = 40.000 mm, TD = 25 µm</code>.<br>• Shaft <code>40 js6</code>: <code>es = +8 µm, ei = −8 µm</code> ⇒ <code>dmax = 40.008 mm, dmin = 39.992 mm, Td = 16 µm</code>.",
+            "<strong>2. Spline width b = 7 F8/js7</strong> (range &gt; 6 to 10 mm: <code>IT8 = 22 µm</code>, <code>IT7 = 15 µm</code>):<br>• Hub <code>7 F8</code> (Table 3.3): <code>EI = +13 µm</code>, <code>ES = 13 + 22 = +35 µm</code> ⇒ <code>Bmax = 7.035 mm, Bmin = 7.013 mm, TB = 22 µm</code>.<br>• Shaft <code>7 js7</code>: <code>±7.5 µm</code> (or rounded to even <code>±7 µm</code> per TCVN Table 3.2 note) ⇒ <code>bmax = 7.0075 mm, bmin = 6.9925 mm, Tb = 15 µm</code> (or <code>7.007 / 6.993 mm, Tb = 14 µm</code>)."
+          ]
+        },
+        {
+          heading: "c) Fit characteristics of each fitting element",
+          items: [
+            "<strong>For D = 40 H7/js6:</strong> The tolerance zones overlap ⇒ <strong>Transition fit</strong>.<br><code>Smax = 25 − (−8) = 33 µm</code>; <code>Nmax = 8 − 0 = 8 µm</code>; <code>Sm = (33 − 8) / 2 = 12.5 µm</code>; <code>TN,S = 25 + 16 = 41 µm</code>.",
+            "<strong>For b = 7 F8/js7:</strong> The hole zone <code>F8</code> lies completely above the shaft zone <code>js7</code> ⇒ <strong>Clearance fit</strong>.<br><code>Smax = 35 − (−7.5) = 42.5 µm</code>; <code>Smin = 13 − 7.5 = 5.5 µm</code>; <code>Sm = 24 µm</code>; <code>TS = 37 µm</code> (if rounded <code>±7 µm</code>: <code>Smax = 42 µm, Smin = 6 µm, TS = 36 µm</code>)."
+          ]
+        }
+      ],
+      finalAnswerEn: "D = 40 H7/js6: Transition fit (Smax = 33 µm, Nmax = 8 µm) • b = 7 F8/js7: Clearance fit (Smax = 42.5 µm, Smin = 5.5 µm)."
     },
     {
       id: 5,
@@ -1421,7 +1522,27 @@ window.COURSE_DATA = {
           ]
         }
       ],
-      finalAnswer: "d2′ = 18.9849 mm ∈ [18.854, 18.994] mm ⇒ Ren bulông ĐẠT yêu cầu."
+      finalAnswer: "d2′ = 18.9849 mm ∈ [18.854, 18.994] mm ⇒ Ren bulông ĐẠT yêu cầu.",
+      stepsEn: [
+        {
+          heading: "a) Virtual pitch diameter d2′ of the bolt thread",
+          items: [
+            "Pitch error compensation (metric thread, α = 60°): <code>fp = 1.732 · ΔPn = 1.732 × 25 = 43.3 µm = 0.0433 mm</code>.",
+            "Mean half-angle error: <code>Δ(α/2) = (|+30′| + |−50′|) / 2 = 80′ / 2 = 40′</code>.",
+            "Profile half-angle error compensation (pitch P = 1.5 mm): <code>fα = 0.36 · P · Δ(α/2) = 0.36 × 1.5 × 40 = 21.6 µm = 0.0216 mm</code>.",
+            "Virtual pitch diameter: <code>d2′ = d2th + fp + fα = 18.920 + 0.0433 + 0.0216 = 18.9849 mm</code>."
+          ]
+        },
+        {
+          heading: "b) Acceptability check of the bolt thread",
+          items: [
+            "Maximum limit of pitch diameter: <code>d2max = d2 + es = 19.026 + (−0.032) = 18.994 mm</code>.",
+            "Lower deviation: <code>ei = es − Td2 = −32 − 140 = −172 µm = −0.172 mm ⇒ d2min = 19.026 − 0.172 = 18.854 mm</code>.",
+            "Check condition <code>d2min ≤ d2′ ≤ d2max</code>: since <code>18.854 ≤ 18.9849 ≤ 18.994 mm</code>, the condition is satisfied."
+          ]
+        }
+      ],
+      finalAnswerEn: "d2′ = 18.9849 mm ∈ [18.854, 18.994] mm ⇒ The bolt thread is ACCEPTABLE."
     },
     {
       id: 6,
@@ -1453,7 +1574,28 @@ window.COURSE_DATA = {
           ]
         }
       ],
-      finalAnswer: "6σ = 36 µm > Td = 30 µm (có phế phẩm) • Tỷ lệ hỏng: 1.24% (~25 chốt: ~12–13 sửa được, ~12–13 hỏng hẳn)."
+      finalAnswer: "6σ = 36 µm > Td = 30 µm (có phế phẩm) • Tỷ lệ hỏng: 1.24% (~25 chốt: ~12–13 sửa được, ~12–13 hỏng hẳn).",
+      stepsEn: [
+        {
+          heading: "a) Compare dispersion range W with tolerance Td",
+          items: [
+            "Pin dimensional tolerance: <code>Td = es − ei = 0 − (−0.030) = 0.030 mm = 30 µm</code>.",
+            "Dispersion range of the machining process: <code>W = 6σ = 6 × 6 = 36 µm</code>.",
+            "Since <code>W = 36 µm &gt; Td = 30 µm</code> (<code>6σ &gt; IT</code>) ⇒ <strong>Defective parts will certainly occur</strong>."
+          ]
+        },
+        {
+          heading: "b) Defect rate and number of repairable / non-repairable pins",
+          items: [
+            "Because the centre of distribution coincides with the centre of the tolerance zone (<code>dm = 19.985 mm</code>), the half-tolerance limits from the mean are <code>x = ±Td/2 = ±15 µm</code>.",
+            "Standardized Laplace variable: <code>z = x / σ = 15 / 6 = 2.5</code>.",
+            "Proportion of acceptable pins: <code>P_ok = Φ(2.5) − Φ(−2.5) = 2 · Φ(2.5) = 2 × 0.4938 = 0.9876 = 98.76%</code>.",
+            "Total defect rate: <code>P_defect = 1 − 0.9876 = 0.0124 = 1.24%</code> ⇒ Number of defective pins: <code>N_defect = 2000 × 1.24% = 24.8 ≈ 25 pins</code>.",
+            "For external shafts (pins), defects on the two tails:<br>• Oversize defects (<code>d &gt; dmax = 20.000 mm</code>): <code>0.62%</code> ⇒ <code>12.4 ≈ 12–13 pins</code> are <strong>repairable</strong> (can be re-machined).<br>• Undersize defects (<code>d &lt; dmin = 19.970 mm</code>): <code>0.62%</code> ⇒ <code>12.4 ≈ 12–13 pins</code> are <strong>non-repairable (scrap)</strong>."
+          ]
+        }
+      ],
+      finalAnswerEn: "6σ = 36 µm > Td = 30 µm (defects occur) • Defect rate: 1.24% (~25 pins: ~12–13 repairable, ~12–13 non-repairable)."
     },
     {
       id: 7,
@@ -1484,7 +1626,27 @@ window.COURSE_DATA = {
           ]
         }
       ],
-      finalAnswer: "83.99% số lỗ lắp chặt với mọi trục (theo [−3σ, +1σ] với Φ(1)+Φ(3); hoặc 84.13% nếu tính đuôi −∞)."
+      finalAnswer: "83.99% số lỗ lắp chặt với mọi trục (theo [−3σ, +1σ] với Φ(1)+Φ(3); hoặc 84.13% nếu tính đuôi −∞).",
+      stepsEn: [
+        {
+          heading: "1. Condition for an interference fit with ANY shaft of the batch",
+          items: [
+            "The shaft sizes range from <code>dmin = 40.018 mm</code> to <code>dmax = 40.035 mm</code>.",
+            "For a hole <code>D</code> to always give an interference fit (<code>d &gt; D</code>) with <strong>any shaft</strong> in the batch, the hole size must satisfy: <code>D ≤ dmin = 40.018 mm</code>."
+          ]
+        },
+        {
+          heading: "2. Laplace standardization and percentage calculation",
+          items: [
+            "Hole tolerance: <code>TD = 27 µm</code>. Given <code>6σ = TD = 27 µm ⇒ σ = 27 / 6 = 4.5 µm = 0.0045 mm</code>.",
+            "Centre of distribution of the holes: <code>Dm = 40 + (0.027 + 0) / 2 = 40.0135 mm</code> (dispersion limits from <code>−3σ</code> to <code>+3σ</code>, i.e., <code>40.000 to 40.027 mm</code>).",
+            "Deviation from the centre to the threshold <code>dmin = 40.018 mm</code>: <code>x2 = 40.018 − 40.0135 = +0.0045 mm = +4.5 µm ⇒ z2 = 4.5 / 4.5 = +1</code>.",
+            "Taking the left distribution boundary at <code>z1 = −3</code> (using the given <code>Φ(3) = 0.4986</code>):<br><code>P(−3 ≤ z ≤ +1) = Φ(1) − Φ(−3) = Φ(1) + Φ(3) = 0.3413 + 0.4986 = 0.8399 = 83.99%</code>.",
+            "<em>(Note: If the left tail is integrated to −∞, P = 0.5 + Φ(1) = 84.13%.)</em>"
+          ]
+        }
+      ],
+      finalAnswerEn: "83.99% of holes give an interference fit with any shaft (over [−3σ, +1σ] using Φ(1)+Φ(3); or 84.13% for (−∞, +1])."
     },
     {
       id: 8,
@@ -1516,7 +1678,27 @@ window.COURSE_DATA = {
           ]
         }
       ],
-      finalAnswer: "AΣ = 30^{+0.45}_{−0.05} mm; TΣ = 0.50 mm."
+      finalAnswer: "AΣ = 30^{+0.45}_{−0.05} mm; TΣ = 0.50 mm.",
+      stepsEn: [
+        {
+          heading: "1. Identify closing link, increasing links and decreasing links",
+          items: [
+            "The machining sequence is <code>A1; A2; A3</code> ⇒ the last formed dimension <code>AΣ</code> is the <strong>closing link</strong>.",
+            "From the dimensional chain figure: <code>A1 = A2 + A3 + AΣ ⇒ AΣ = A1 − (A2 + A3)</code>.",
+            "Therefore: the <strong>increasing link</strong> is <code>A1</code>; the <strong>decreasing links</strong> are <code>A2</code> and <code>A3</code>."
+          ]
+        },
+        {
+          heading: "2. Nominal size, limit deviations and tolerance of AΣ",
+          items: [
+            "Nominal size: <code>AΣ = A1 − (A2 + A3) = 120 − (40 + 50) = 30 mm</code>.",
+            "Upper limit deviation: <code>ESΣ = ES1 − (EI2 + EI3) = 0.20 − (−0.10 + (−0.15)) = 0.20 − (−0.25) = +0.45 mm</code>.",
+            "Lower limit deviation: <code>EIΣ = EI1 − (ES2 + ES3) = 0 − (0 + 0.05) = −0.05 mm</code>.",
+            "Tolerance of the closing link: <code>TΣ = ESΣ − EIΣ = 0.45 − (−0.05) = 0.50 mm</code> (verification: <code>T1 + T2 + T3 = 0.20 + 0.10 + 0.20 = 0.50 mm</code>)."
+          ]
+        }
+      ],
+      finalAnswerEn: "AΣ = 30^{+0.45}_{−0.05} mm; TΣ = 0.50 mm."
     },
     {
       id: 9,
@@ -1555,7 +1737,34 @@ window.COURSE_DATA = {
           ]
         }
       ],
-      finalAnswer: "A1 = 85^{+0.14}_{0} (T1=0.14); A2 = 20^{0}_{−0.084} (T2=0.084); A3 = 30^{0}_{−0.084} (T3=0.084); A4 = 28^{+0.100}_{+0.008} mm (T4=0.092 mm)."
+      finalAnswer: "A1 = 85^{+0.14}_{0} (T1=0.14); A2 = 20^{0}_{−0.084} (T2=0.084); A3 = 30^{0}_{−0.084} (T3=0.084); A4 = 28^{+0.100}_{+0.008} mm (T4=0.092 mm).",
+      stepsEn: [
+        {
+          heading: "1. Classify the links of the dimensional chain",
+          items: [
+            "From the figure: <code>A1 = A2 + A3 + AΣ + A4 ⇒ AΣ = A1 − (A2 + A3 + A4)</code> (check: <code>85 − 20 − 30 − 28 = 7 mm</code>).",
+            "Closing link: <code>AΣ = 7^{+0.30}_{−0.10} mm ⇒ TΣ = 0.30 − (−0.10) = 0.40 mm = 400 µm</code>.",
+            "<strong>Increasing link:</strong> <code>A1 = 85 mm</code>. <strong>Decreasing links:</strong> <code>A2 = 20 mm, A3 = 30 mm, A4 = 28 mm</code> (where <code>A4</code> is the link left to be calculated)."
+          ]
+        },
+        {
+          heading: "2. Select the common accuracy grade (Tables 5.1 & 5.2)",
+          items: [
+            "From Table 5.1, tolerance unit <code>i</code> for each link:<br>• <code>A1 = 85 mm</code> (&gt; 80–120): <code>i1 = 2.17 µm</code><br>• <code>A2 = 20 mm</code> (&gt; 18–30): <code>i2 = 1.31 µm</code><br>• <code>A3 = 30 mm</code> (&gt; 18–30): <code>i3 = 1.31 µm</code><br>• <code>A4 = 28 mm</code> (&gt; 18–30): <code>i4 = 1.31 µm</code><br>⇒ <code>Σi = 2.17 + 3 × 1.31 = 6.10 µm</code>.",
+            "Mean accuracy coefficient: <code>am = TΣ / Σi = 400 / 6.10 ≈ 65.57</code>.",
+            "From Table 5.2: the nearest standard value to 65.57 is <code>a = 64</code> ⇒ select the common accuracy grade as <strong>IT10 (Grade 10)</strong>."
+          ]
+        },
+        {
+          heading: "3. Assign standard tolerances to A1, A2, A3 & solve for A4",
+          items: [
+            "Convention: assign <code>H</code> to increasing links and <code>h</code> to decreasing links (Table 3.0 for IT10):<br>• <code>A1 = 85 H10</code> (&gt; 80–120, IT10 = 140 µm) ⇒ <code>A1 = 85^{+0.14}_{0} mm</code>, <code>T1 = 0.140 mm</code>.<br>• <code>A2 = 20 h10</code> (&gt; 18–30, IT10 = 84 µm) ⇒ <code>A2 = 20^{0}_{−0.084} mm</code>, <code>T2 = 0.084 mm</code>.<br>• <code>A3 = 30 h10</code> (&gt; 18–30, IT10 = 84 µm) ⇒ <code>A3 = 30^{0}_{−0.084} mm</code>, <code>T3 = 0.084 mm</code>.",
+            "Solve for the remaining link <code>A4</code> (a <strong>decreasing link</strong>):<br>• <code>es4 = EI1 − (ES2 + ES3) − EIΣ = 0 − (0 + 0) − (−0.10) = +0.100 mm</code>.<br>• <code>ei4 = ES1 − (EI2 + EI3) − ESΣ = 0.14 − (−0.084 − 0.084) − 0.30 = 0.14 + 0.168 − 0.30 = +0.008 mm</code>.<br>• <code>T4 = es4 − ei4 = 0.100 − 0.008 = 0.092 mm</code>.",
+            "Verification: <code>T1 + T2 + T3 + T4 = 0.140 + 0.084 + 0.084 + 0.092 = 0.400 mm = TΣ</code>."
+          ]
+        }
+      ],
+      finalAnswerEn: "A1 = 85^{+0.14}_{0} (T1=0.14); A2 = 20^{0}_{−0.084} (T2=0.084); A3 = 30^{0}_{−0.084} (T3=0.084); A4 = 28^{+0.100}_{+0.008} mm (T4=0.092 mm)."
     }
   ]
 };

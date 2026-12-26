@@ -858,8 +858,22 @@
   // TAB 4: WRITTEN EXERCISES (PART B)
   // =========================================================
   let selectedWrittenFilter = "all";
+  let selectedWrittenLang = "both"; // "vi" | "en" | "both"
   const writtenPills = document.getElementById("writtenPills");
   const writtenContainer = document.getElementById("writtenContainer");
+  const writtenLangSwitch = document.getElementById("writtenLangSwitch");
+
+  if (writtenLangSwitch) {
+    writtenLangSwitch.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedWrittenLang = btn.dataset.wlang;
+        writtenLangSwitch.querySelectorAll(".chip").forEach((b) => {
+          b.classList.toggle("active", b.dataset.wlang === selectedWrittenLang);
+        });
+        renderWrittenExercises();
+      });
+    });
+  }
 
   function formatRichMath(htmlStr) {
     return String(htmlStr).replace(
@@ -1020,6 +1034,52 @@
     });
   }
 
+  function renderStepCard(st, langBadge) {
+    return `
+      <div class="w-step ${langBadge === "EN" ? "w-step-en" : ""}">
+        <h4>${langBadge ? `<span class="lang-tag ${langBadge === "EN" ? "lang-en" : "lang-vi"}">${langBadge}</span> ` : ""}${st.heading}</h4>
+        <ul>
+          ${st.items.map((item) => `<li>${formatRichMath(item)}</li>`).join("")}
+        </ul>
+      </div>`;
+  }
+
+  function renderWrittenSolutionBody(ex) {
+    if (selectedWrittenLang === "vi") {
+      return ex.steps.map((st) => renderStepCard(st, "")).join("");
+    }
+    if (selectedWrittenLang === "en") {
+      const stepsEn = ex.stepsEn || ex.steps;
+      return stepsEn.map((st) => renderStepCard(st, "")).join("");
+    }
+    const stepsEn = ex.stepsEn || [];
+    return ex.steps
+      .map((stVi, idx) => {
+        const stEn = stepsEn[idx];
+        if (!stEn) return renderStepCard(stVi, "VI");
+        return `
+          <div class="bilingual-step-row">
+            ${renderStepCard(stVi, "VI")}
+            ${renderStepCard(stEn, "EN")}
+          </div>`;
+      })
+      .join("");
+  }
+
+  function renderWrittenConclusion(ex) {
+    if (selectedWrittenLang === "vi") {
+      return `<div class="final-answer-box">✅ Kết luận: ${formatRichMath(ex.finalAnswer)}</div>`;
+    }
+    if (selectedWrittenLang === "en") {
+      return `<div class="final-answer-box">✅ Final Answer: ${formatRichMath(ex.finalAnswerEn || ex.finalAnswer)}</div>`;
+    }
+    return `
+      <div class="final-answer-box">
+        <div>✅ <strong>Kết luận (VI):</strong> ${formatRichMath(ex.finalAnswer)}</div>
+        ${ex.finalAnswerEn ? `<div style="margin-top:6px">🇬🇧 <strong>Final Answer (EN):</strong> ${formatRichMath(ex.finalAnswerEn)}</div>` : ""}
+      </div>`;
+  }
+
   function renderWrittenExercises() {
     const list = DATA.partBSolutions.filter((b) => {
       if (selectedWrittenFilter === "all") return true;
@@ -1075,24 +1135,12 @@
         }
 
         <div class="written-steps">
-          ${ex.steps
-            .map(
-              (st) => `
-            <div class="w-step">
-              <h4>${st.heading}</h4>
-              <ul>
-                ${st.items.map((item) => `<li>${formatRichMath(item)}</li>`).join("")}
-              </ul>
-            </div>`
-            )
-            .join("")}
+          ${renderWrittenSolutionBody(ex)}
         </div>
 
         ${ex.diagramType ? renderToleranceSvg(ex.diagramType) : ""}
 
-        <div class="final-answer-box">
-          ✅ Kết luận: ${formatRichMath(ex.finalAnswer)}
-        </div>
+        ${renderWrittenConclusion(ex)}
       </article>`;
         })
         .join("");
