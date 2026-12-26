@@ -367,7 +367,12 @@ window.COURSE_DATA = {
         "There is not enough data to decide."
       ],
       answerIndex: 0,
-      explanation: "Ta có dmax = 32 + (−0.025) = 31.975 mm; dmin = 32 + (−0.050) = 31.950 mm. Vì 31.950 ≤ 31.970 ≤ 31.975 nên trục đạt yêu cầu."
+      explanation: "Ta có dmax = 32 + (−0.025) = 31.975 mm; dmin = 32 + (−0.050) = 31.950 mm. Vì 31.950 ≤ 31.970 ≤ 31.975 nên trục đạt yêu cầu.",
+      lectureMatch: {
+        status: "same",
+        badge: "📚 Giống Lecture • Ch.1 Slide 22",
+        detail: "Cùng dạng với Example 1 & Example 2 (Chapter 1 – Slide 22): cho kích thước danh nghĩa, es, ei và kích thước đo thực tế để kết luận chi tiết đạt hay không."
+      }
     },
     {
       id: 7,
@@ -836,7 +841,12 @@ window.COURSE_DATA = {
         "Nmax = 51 µm; Nmin = 7 µm"
       ],
       answerIndex: 0,
-      explanation: "Tra TCVN 2244-99 cho đoạn 40–50 mm: IT6 = 16 µm, IT7 = 25 µm. Do đó H6: EI=0, ES=+16 µm; trục p7 có ei=+26 µm, es = 26+25 = +51 µm. Vậy Nmax = es − EI = 51 − 0 = 51 µm; Nmin = ei − ES = 26 − 16 = 10 µm."
+      explanation: "Tra TCVN 2244-99 cho đoạn 40–50 mm: IT6 = 16 µm, IT7 = 25 µm. Do đó H6: EI=0, ES=+16 µm; trục p7 có ei=+26 µm, es = 26+25 = +51 µm. Vậy Nmax = es − EI = 51 − 0 = 51 µm; Nmin = ei − ES = 26 − 16 = 10 µm.",
+      lectureMatch: {
+        status: "same",
+        badge: "📚 Giống Lecture • Ch.3 (1st) Slide 29–30",
+        detail: "Cùng dạng tra bảng tìm sai lệch giới hạn & tính độ dôi giới hạn với Question 1 (Ø40 H7/f7, Ch.3 1st – Slide 29–30) và ví dụ Ch.1 (Slide 37)."
+      }
     },
     {
       id: 40,
@@ -850,7 +860,12 @@ window.COURSE_DATA = {
         "Smax = 86 µm; Smin = 15 µm"
       ],
       answerIndex: 0,
-      explanation: "Tra TCVN 2244-99 cho đoạn 160–180 mm: IT7 = 40 µm. Lỗ G7: EI = +14 µm, ES = 14+40 = +54 µm; trục h7: es = 0, ei = −40 µm. Vậy Smax = ES − ei = 54 − (−40) = 94 µm; Smin = EI − es = 14 − 0 = 14 µm."
+      explanation: "Tra TCVN 2244-99 cho đoạn 160–180 mm: IT7 = 40 µm. Lỗ G7: EI = +14 µm, ES = 14+40 = +54 µm; trục h7: es = 0, ei = −40 µm. Vậy Smax = ES − ei = 54 − (−40) = 94 µm; Smin = EI − es = 14 − 0 = 14 µm.",
+      lectureMatch: {
+        status: "same",
+        badge: "📚 Giống Lecture • Ch.3 (1st) Slide 29–30",
+        detail: "Cùng dạng tra bảng tìm sai lệch giới hạn & tính độ hở giới hạn với Question 1 (Ø40 H7/f7, Ch.3 1st – Slide 29–30) và ví dụ Ch.1 (Slide 33)."
+      }
     },
     {
       id: 41,
@@ -892,7 +907,12 @@ window.COURSE_DATA = {
         "50 mm"
       ],
       answerIndex: 1,
-      explanation: "Theo TCVN 3776-83 đọc từ phải sang trái, hai chữ số cuối là 12 (≥ 04) nên đường kính trong d = 12 × 5 = 60 mm."
+      explanation: "Theo TCVN 3776-83 đọc từ phải sang trái, hai chữ số cuối là 12 (≥ 04) nên đường kính trong d = 12 × 5 = 60 mm.",
+      lectureMatch: {
+        status: "exact",
+        badge: "🎯 Trùng mã Lecture • Ch.3 (1st) Slide 42",
+        detail: "Trùng chính xác ký hiệu ổ lăn 150212 với Example trong Chapter 3 (1st) – Slide 42."
+      }
     },
     {
       id: 44,
@@ -992,7 +1012,12 @@ window.COURSE_DATA = {
         "Kinematic grade 7, smooth-operation grade 8, contact grade 8, backlash type B."
       ],
       answerIndex: 3,
-      explanation: "Thứ tự đọc ký hiệu từ trái sang phải: [Động học] − [Làm việc êm] − [Tiếp xúc][Dạng khe hở]. Do đó 7 − 8 − 8B là: động học cấp 7, làm việc êm cấp 8, tiếp xúc mặt răng cấp 8, dạng khe hở mặt bên B."
+      explanation: "Thứ tự đọc ký hiệu từ trái sang phải: [Động học] − [Làm việc êm] − [Tiếp xúc][Dạng khe hở]. Do đó 7 − 8 − 8B là: động học cấp 7, làm việc êm cấp 8, tiếp xúc mặt răng cấp 8, dạng khe hở mặt bên B.",
+      lectureMatch: {
+        status: "exact",
+        badge: "🎯 Trùng ký hiệu Lecture • Ch.4 Slide 29",
+        detail: "Trùng chính xác ký hiệu 7–8–8B.TCVN 1067-84 tại Chapter 4 – Slide 29 (Slide 31–36 có thêm Example 1 & Practice A chọn cấp chính xác)."
+      }
     },
 
     // Chapter 5 (Q51–Q62)
@@ -1164,7 +1189,12 @@ window.COURSE_DATA = {
         "AΣ = 130^{+0.25}_{−0.05}"
       ],
       answerIndex: 2,
-      explanation: "AΣ = 80 − (30 + 20) = 30 mm. ESΣ = 0.10 − (−0.05 + (−0.10)) = +0.25 mm. EIΣ = 0 − (0.05 + 0) = −0.05 mm. Vậy AΣ = 30^{+0.25}_{−0.05}."
+      explanation: "AΣ = 80 − (30 + 20) = 30 mm. ESΣ = 0.10 − (−0.05 + (−0.10)) = +0.25 mm. EIΣ = 0 − (0.05 + 0) = −0.05 mm. Vậy AΣ = 30^{+0.25}_{−0.05}.",
+      lectureMatch: {
+        status: "same",
+        badge: "📚 Giống Lecture • Ch.5 Slide 21–24, 33",
+        detail: "Cùng dạng bài toán thuận chuỗi kích thước thẳng với Example 1 (Slide 21–24) và Exercise 1 (Slide 33) trong Chapter 5."
+      }
     },
 
     // Chapter 6 (Q63–Q65)
@@ -1217,6 +1247,11 @@ window.COURSE_DATA = {
       id: 1,
       chapter: 3,
       title: "Exercise 1: Mối ghép trụ trơn Ø45 H8/e8",
+      lectureMatch: {
+        status: "same",
+        badge: "📚 Giống Lecture • Ch.3 (1st) Slide 29–30",
+        detail: "Giống hoàn toàn dạng bài với Question 1 (Ø40 H7/f7) ở Chapter 3 (1st) – Slide 29–30, và ví dụ tính độ hở/độ dôi ở Chapter 1 – Slide 33, 37."
+      },
       statement: "A plain cylindrical fit is designated as Ø45 H8/e8. Required: a) Look up the limit deviations, and calculate the limits of size and the tolerances of the hole and the shaft. b) Draw the tolerance zone diagram; state the group of fit and the system of fits. c) Calculate the maximum clearance, minimum clearance, mean clearance and the fit tolerance.",
       diagramType: "fit_ex1",
       steps: [
@@ -1251,6 +1286,11 @@ window.COURSE_DATA = {
       id: 2,
       chapter: 3,
       title: "Exercise 2: Tìm sai lệch & ký hiệu lắp ghép tiêu chuẩn (DN = 60 mm)",
+      lectureMatch: {
+        status: "same",
+        badge: "📚 Giống Lecture • Ch.1 Slide 43–45 & Ch.3",
+        detail: "Giống trực tiếp Exercise 1–3 (Chapter 1 – Slide 43–45), Question 2 (Chapter 3 1st – Slide 31) và Example (Chapter 3 2nd – Slide 10); đề ôn tập chỉ hỏi thêm ý c tra bảng chọn ký hiệu lắp ghép chuẩn."
+      },
       statement: "A hole-basis fit has DN = dN = 60 mm, TD = 30 µm, Td = 19 µm and a maximum clearance Smax = 79 µm. Required: a) Determine the limit deviations and the limits of size of the hole and the shaft. b) Draw the tolerance zone diagram and state the group of fit; calculate Smin and the fit tolerance. c) Using the tables, state the corresponding standard fit designation.",
       diagramType: "fit_ex2",
       steps: [
@@ -1286,6 +1326,11 @@ window.COURSE_DATA = {
       id: 3,
       chapter: 3,
       title: "Exercise 3: Tính calíp nút làm việc kiểm tra lỗ Ø52 H7/g6",
+      lectureMatch: {
+        status: "none",
+        badge: "⚠️ Chưa có bài mẫu trong Lecture",
+        detail: "Trong các slide Lecture Chapter 3 (1st & 2nd) chưa có bài tập mẫu tính toán kích thước calíp nút làm việc; đây là bài cần tự luyện thêm quy trình tra TCVN 4504."
+      },
       statement: "In large-batch production, the fit Ø52 H7/g6 is used. Required: a) Draw the tolerance zone diagram of the working plug gauge. b) Determine the dimension of the GO end of the working plug gauge.",
       diagramType: "gauge_ex3",
       steps: [
@@ -1313,6 +1358,11 @@ window.COURSE_DATA = {
       id: 4,
       chapter: 3,
       title: "Exercise 4: Mối ghép then hoa D − 8 × 36 × 40 H7/js6 × 7 F8/js7",
+      lectureMatch: {
+        status: "same",
+        badge: "📚 Giống Lecture • Ch.3 (2nd) Slide 22",
+        detail: "Giống hoàn toàn cấu trúc đề và các yêu cầu với Exercise 1 & 2 (D - 6 × 21 × 25 H7/js7 × 5 F8/js7) ở Chapter 3 (2nd) – Slide 22."
+      },
       statement: "A spline joint is designated as D − 8 × 36 × 40 H7/js6 × 7 F8/js7. Required: a) Explain the meaning of the designation. b) Look up the limit deviations, and calculate the limits of size and the tolerances of the fitting elements. c) Draw the tolerance zone diagram and determine the fit characteristics of each fitting element.",
       diagramType: "spline_ex4",
       steps: [
@@ -1346,6 +1396,11 @@ window.COURSE_DATA = {
       id: 5,
       chapter: 3,
       title: "Exercise 5: Kiểm tra đường kính trung bình biểu kiến ren M20×1.5 – 6H/6g",
+      lectureMatch: {
+        status: "same",
+        badge: "📚 Giống Lecture • Ch.3 (2nd) Slide 87–92",
+        detail: "Giống hoàn toàn dạng bài tính d2′ và kiểm tra ren bulông với Exercise 1 (Example 4.3: M24×2 – 7H/6g, Slide 87–91) và Exercise 2 (M20×2 7H/6e, Slide 92) ở Chapter 3 (2nd)."
+      },
       statement: "A metric threaded joint is designated as M20×1.5 – 6H/6g. Inspection of the bolt thread gives: d2th = 18.920 mm; cumulative pitch error ΔPn = 25 µm; half-angle errors Δ(α/2)left = +30′, Δ(α/2)right = −50′. For the M20×1.5 – 6g thread: d2 = 19.026 mm; es = −32 µm; Td2 = 140 µm. Required: a) Determine the virtual pitch diameter d2′ of the bolt thread. b) Check whether the bolt thread is acceptable.",
       steps: [
         {
@@ -1372,6 +1427,11 @@ window.COURSE_DATA = {
       id: 6,
       chapter: 2,
       title: "Exercise 6: Tính tỷ lệ phế phẩm theo phân bố chuẩn (2000 chốt)",
+      lectureMatch: {
+        status: "extended",
+        badge: "📚 Mở rộng từ Lecture • Ch.2 Slide 28–35, 40",
+        detail: "Dựa trên lý thuyết so sánh 6σ với IT và tỷ lệ phế phẩm Ppp = Ppp1 + Ppp2 (Chapter 2 – Slide 28–31) cùng dạng tra bảng Laplace ở Example 01 (2,000 trục, Slide 33–35) và Exercise 01 (3,000 lỗ, Slide 40); đề ôn phát triển thêm phần phân loại phế phẩm sửa được / hỏng hẳn."
+      },
       statement: "A batch of 2000 pins of size Ø20^{0}_{−0.030} mm is machined. The sizes follow a normal distribution with standard deviation σ = 6 µm; the centre of distribution coincides with the centre of the tolerance zone. Given Φ(2.5) = 0.4938. Required: a) Compare the dispersion range with the tolerance and comment on the possibility of defective parts. b) Calculate the defect rate and the number of defective pins; state how many defects are repairable and how many are not.",
       steps: [
         {
@@ -1399,6 +1459,11 @@ window.COURSE_DATA = {
       id: 7,
       chapter: 2,
       title: "Exercise 7: Tính phần trăm lỗ tạo lắp chặt với mọi trục",
+      lectureMatch: {
+        status: "exact",
+        badge: "🎯 Trùng đề & số liệu Lecture • Ch.2 Slide 41",
+        detail: "Trùng khớp nguyên bộ số liệu D = Ø40^{+0.027}_{0} và d = Ø40^{+0.035}_{+0.018} với Exercise 02 (Chapter 2 – Slide 41); còn Example 02 (Slide 36–39) là bài toán chiều ngược lại trên cùng cặp kích thước này."
+      },
       statement: "A batch of holes of size D = Ø40^{+0.027}_{0} mm is fitted with a batch of shafts of size d = Ø40^{+0.035}_{+0.018} mm. The hole sizes follow a normal distribution, the dispersion range equals the tolerance (6σ = TD) and the centre of distribution coincides with the centre of the tolerance zone. Given Φ(1) = 0.3413; Φ(3) = 0.4986. Determine the percentage of holes that give an interference fit when assembled with any shaft of the batch.",
       steps: [
         {
@@ -1425,6 +1490,11 @@ window.COURSE_DATA = {
       id: 8,
       chapter: 5,
       title: "Exercise 8: Giải bài toán thuận chuỗi kích thước",
+      lectureMatch: {
+        status: "same",
+        badge: "📚 Giống Lecture • Ch.5 Slide 21–24, 33",
+        detail: "Giống hoàn toàn bài toán thuận tìm khâu khép kín với Example 1 (Slide 21–24) và Exercise 1 (Slide 33) trong Chapter 5."
+      },
       statement: "Given the dimensional chain shown in the figure, where A1 = 120^{+0.20}_{0} mm; A2 = 40^{0}_{−0.10} mm; A3 = 50^{+0.05}_{−0.15} mm. The machining sequence of the links is A1; A2; A3. Determine the nominal size, limit deviations and tolerance of link AΣ.",
       image: "assets/ex8.png",
       steps: [
@@ -1452,6 +1522,11 @@ window.COURSE_DATA = {
       id: 9,
       chapter: 5,
       title: "Exercise 9: Giải bài toán nghịch chuỗi kích thước (cùng cấp chính xác)",
+      lectureMatch: {
+        status: "same",
+        badge: "📚 Giống Lecture • Ch.5 Slide 30–32, 34",
+        detail: "Giống hoàn toàn bài toán nghịch (để lại khâu A4 tính cuối cùng) với Example 2 (Slide 30–32) và Exercise 2 (Slide 34) trong Chapter 5."
+      },
       statement: "Given the dimensional chain shown in the figure, where A1 = 85 mm; A2 = 20 mm; A3 = 30 mm; A4 = 28 mm; AΣ = 7^{+0.30}_{−0.10} mm. The machining sequence of the links is A1; A2; A3; A4. Solve the dimensional chain (link A4 is the link left to be calculated) to determine the limit deviations and tolerances of the component links.",
       image: "assets/ex9.png",
       steps: [

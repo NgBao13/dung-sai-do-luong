@@ -273,6 +273,10 @@
 
     practiceStatusFilters.querySelectorAll(".chip").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.status === practiceFilterStatus);
+      if (btn.dataset.status === "lecture") {
+        const lecCount = DATA.questions.filter((q) => Boolean(q.lectureMatch)).length;
+        btn.textContent = `Giống Lecture 📚 (${lecCount})`;
+      }
     });
   }
 
@@ -311,6 +315,7 @@
       if (practiceFilterStatus === "unanswered") return typeof ans !== "number";
       if (practiceFilterStatus === "wrong") return typeof ans === "number" && ans !== q.answerIndex;
       if (practiceFilterStatus === "flagged") return Boolean(state.flagged[q.id]);
+      if (practiceFilterStatus === "lecture") return Boolean(q.lectureMatch);
       return true;
     });
     if (practiceShuffle) list = shuffleArray(list);
@@ -358,7 +363,9 @@
         if (idx === practiceCursor) cls.push("current");
         if (typeof ans === "number") cls.push(ans === q.answerIndex ? "correct" : "wrong");
         if (state.flagged[q.id]) cls.push("flagged");
-        return `<button class="${cls.join(" ")}" data-pidx="${idx}" type="button" title="Câu ${q.id}">${q.id}</button>`;
+        if (q.lectureMatch) cls.push("has-lecture");
+        const lecTitle = q.lectureMatch ? ` • ${q.lectureMatch.badge}` : "";
+        return `<button class="${cls.join(" ")}" data-pidx="${idx}" type="button" title="Câu ${q.id}${escapeHtml(lecTitle)}">${q.id}</button>`;
       })
       .join("");
 
@@ -401,11 +408,24 @@
           <div class="q-tags">
             <span class="q-num-badge">Question ${q.id}</span>
             <span class="q-chap-badge">Chapter ${q.chapter} • ${escapeHtml(q.topic)}</span>
+            ${
+              q.lectureMatch
+                ? `<span class="lecture-badge ${q.lectureMatch.status === "exact" ? "is-exact" : ""}">${escapeHtml(q.lectureMatch.badge)}</span>`
+                : ""
+            }
           </div>
           <button class="flag-btn ${isFlagged ? "flagged" : ""}" id="practiceFlagBtn" type="button">
             ${isFlagged ? "⭐ Đã đánh dấu" : "☆ Đánh dấu xem lại"}
           </button>
         </div>
+
+        ${
+          q.lectureMatch
+            ? `<div class="lecture-note-bar ${q.lectureMatch.status === "exact" ? "is-exact" : ""}">
+                <strong>Đối chiếu Lecture:</strong> ${formatMathText(q.lectureMatch.detail)}
+              </div>`
+            : ""
+        }
 
         <p class="q-text">${formatMathText(q.question)}</p>
 
@@ -768,8 +788,15 @@
           : "<em>Chưa trả lời</em>";
         return `
           <div class="card review-item" style="border-left:4px solid ${isOk ? "var(--success)" : "var(--danger)"}">
-            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-              <strong>Câu ${idx + 1} (Q${q.id} • Ch.${q.chapter})</strong>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <strong>Câu ${idx + 1} (Q${q.id} • Ch.${q.chapter})</strong>
+                ${
+                  q.lectureMatch
+                    ? `<span class="lecture-badge ${q.lectureMatch.status === "exact" ? "is-exact" : ""}">${escapeHtml(q.lectureMatch.badge)}</span>`
+                    : ""
+                }
+              </div>
               <span style="color:${isOk ? "var(--success)" : "var(--danger)"};font-weight:700">
                 ${isOk ? "✅ Đúng" : "❌ Sai"}
               </span>
@@ -960,8 +987,23 @@
   }
 
   function renderWrittenPills() {
-    const items = [{ id: "all", label: `Tất cả (${DATA.partBSolutions.length} bài)` }].concat(
-      DATA.partBSolutions.map((b) => ({ id: String(b.id), label: `Bài ${b.id}` }))
+    const matchCount = DATA.partBSolutions.filter((b) => b.lectureMatch && b.lectureMatch.status !== "none").length;
+    const noneCount = DATA.partBSolutions.length - matchCount;
+    const items = [
+      { id: "all", label: `Tất cả (${DATA.partBSolutions.length} bài)` },
+      { id: "lecture", label: `Giống Lecture 📚 (${matchCount})` },
+      { id: "no-lecture", label: `Chưa có trong Lecture ⚠️ (${noneCount})` }
+    ].concat(
+      DATA.partBSolutions.map((b) => {
+        const icon = !b.lectureMatch
+          ? ""
+          : b.lectureMatch.status === "exact"
+            ? " 🎯"
+            : b.lectureMatch.status === "none"
+              ? " ⚠️"
+              : " 📚";
+        return { id: String(b.id), label: `Bài ${b.id}${icon}` };
+      })
     );
     writtenPills.innerHTML = items
       .map(
@@ -979,20 +1021,47 @@
   }
 
   function renderWrittenExercises() {
-    const list = DATA.partBSolutions.filter(
-      (b) => selectedWrittenFilter === "all" || String(b.id) === selectedWrittenFilter
-    );
+    const list = DATA.partBSolutions.filter((b) => {
+      if (selectedWrittenFilter === "all") return true;
+      if (selectedWrittenFilter === "lecture") return b.lectureMatch && b.lectureMatch.status !== "none";
+      if (selectedWrittenFilter === "no-lecture") return !b.lectureMatch || b.lectureMatch.status === "none";
+      return String(b.id) === selectedWrittenFilter;
+    });
 
-    writtenContainer.innerHTML = list
-      .map(
-        (ex) => `
+    const summaryBanner = `
+      <div class="card lecture-summary-card">
+        <div class="lecture-summary-title">📚 Đối chiếu bài tập Tự luận với Lecture</div>
+        <p class="muted" style="margin:4px 0 0;font-size:0.9rem">
+          <strong>8/9 bài</strong> (Bài 1, 2, 4, 5, 6, 7, 8, 9) có dạng giống bài tập/ví dụ trong Lecture — trong đó <strong>Bài 7 trùng nguyên bộ số liệu</strong> với <em>Exercise 02 (Ch.2, Slide 41)</em>.
+          Riêng <strong>Bài 3 (tính calíp nút Ø52 H7/g6)</strong> chưa có bài tập mẫu giải trong Lecture.
+        </p>
+      </div>`;
+
+    writtenContainer.innerHTML =
+      summaryBanner +
+      list
+        .map((ex) => {
+          const lm = ex.lectureMatch;
+          const badgeClass = lm ? (lm.status === "exact" ? "is-exact" : lm.status === "none" ? "is-none" : "") : "";
+          return `
       <article class="card written-card">
         <div class="written-head">
           <div>
-            <span class="chapter-badge">Part B • Chapter ${ex.chapter}</span>
+            <div class="q-tags" style="margin-bottom:4px">
+              <span class="chapter-badge" style="margin-bottom:0">Part B • Chapter ${ex.chapter}</span>
+              ${lm ? `<span class="lecture-badge ${badgeClass}">${escapeHtml(lm.badge)}</span>` : ""}
+            </div>
             <h3>${formatRichMath(ex.title)}</h3>
           </div>
         </div>
+
+        ${
+          lm
+            ? `<div class="lecture-note-bar ${badgeClass}">
+                <strong>Đối chiếu Lecture:</strong> ${formatMathText(lm.detail)}
+              </div>`
+            : ""
+        }
 
         <p class="written-statement"><strong>Đề bài:</strong> ${formatMathText(ex.statement)}</p>
 
@@ -1024,9 +1093,9 @@
         <div class="final-answer-box">
           ✅ Kết luận: ${formatRichMath(ex.finalAnswer)}
         </div>
-      </article>`
-      )
-      .join("");
+      </article>`;
+        })
+        .join("");
 
     writtenContainer.querySelectorAll(".written-fig-img").forEach((img) => {
       img.addEventListener("click", () => openImageModal(img.dataset.src, img.dataset.cap));

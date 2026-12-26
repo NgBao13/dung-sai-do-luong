@@ -499,6 +499,16 @@ code {
   border-radius: 50%;
   background: #f59e0b;
 }
+.pal-btn.has-lecture::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0284c7;
+}
 
 .palette-legend {
   display: flex;
@@ -521,6 +531,7 @@ code {
 .lg-err { background: var(--danger); }
 .lg-cur { border: 2px solid var(--primary); }
 .lg-flag { background: #f59e0b; border-radius: 50%; }
+.lg-lec { background: #0284c7; border-radius: 50%; }
 
 /* Question Card */
 .question-card {
@@ -560,6 +571,58 @@ code {
   font-size: 0.8rem;
   color: var(--text-muted);
   font-weight: 600;
+}
+
+.lecture-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(2, 132, 199, 0.12);
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  color: var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.lecture-badge.is-exact {
+  background: var(--success-bg);
+  border-color: var(--success);
+  color: var(--success);
+}
+.lecture-badge.is-none {
+  background: var(--warning-bg);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.lecture-note-bar {
+  margin: 0 0 14px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: rgba(2, 132, 199, 0.08);
+  border-left: 4px solid var(--accent);
+  font-size: 0.88rem;
+  color: var(--text);
+}
+.lecture-note-bar.is-exact {
+  background: var(--success-bg);
+  border-left-color: var(--success);
+}
+.lecture-note-bar.is-none {
+  background: var(--warning-bg);
+  border-left-color: var(--warning);
+}
+
+.lecture-summary-card {
+  padding: 14px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+}
+.lecture-summary-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--accent);
 }
 
 .flag-btn {
